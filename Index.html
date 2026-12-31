@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0ea5e9">
+<title>دکتر محمد نادری هماتولوژیست و اونکولوژیست کودکان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==================== BASE ==================== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:'Vazirmatn','IRANSans',Tahoma,system-ui,sans-serif;
+  background:#f4f8ff;color:#0f172a;overflow-x:hidden;
+  font-size:15px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+}
+:root{
+  --g1:#0ea5e9; --g2:#8b5cf6; --g3:#ec4899; --g4:#10b981;
+  --ink:#0f172a; --muted:#64748b; --line:rgba(15,23,42,.09);
+  --ok:#059669; --okbg:rgba(16,185,129,.10);
+  --no:#e11d48; --nobg:rgba(244,63,94,.10);
+  --card:rgba(255,255,255,.82);
+}
+/* ==================== ANIMATED BACKGROUND ==================== */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:linear-gradient(165deg,#eef7ff 0%,#fdf2f8 45%,#ecfdf5 100%);}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;
+  animation:float 20s ease-in-out infinite;}
+.b1{width:300px;height:300px;background:#7dd3fc;top:-80px;right:-60px;animation-delay:0s}
+.b2{width:260px;height:260px;background:#f9a8d4;top:35%;left:-90px;animation-delay:-6s}
+.b3{width:320px;height:320px;background:#a7f3d0;bottom:-100px;right:-70px;animation-delay:-12s}
+.b4{width:200px;height:200px;background:#c4b5fd;top:60%;right:20%;animation-delay:-3s}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-40px) scale(1.12)}
+  66%{transform:translate(-25px,25px) scale(.93)}
+}
+.cells{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cell{position:absolute;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff, #fecdd3 60%, #fb7185 100%);
+  box-shadow:0 4px 14px rgba(251,113,133,.35);opacity:.35;
+  animation:rise linear infinite;}
+.cell.c1{left:8%;animation-duration:26s;animation-delay:-2s;width:16px;height:16px}
+.cell.c2{left:32%;animation-duration:34s;animation-delay:-12s}
+.cell.c3{left:58%;animation-duration:29s;animation-delay:-6s;width:13px;height:13px}
+.cell.c4{left:78%;animation-duration:38s;animation-delay:-18s;width:19px;height:19px}
+.cell.c5{left:92%;animation-duration:31s;animation-delay:-9s;width:11px;height:11px}
+@keyframes rise{
+  0%{transform:translateY(105vh) translateX(0) scale(.6);opacity:0}
+  10%{opacity:.35}
+  50%{transform:translateY(50vh) translateX(26px) scale(1)}
+  90%{opacity:.3}
+  100%{transform:translateY(-8vh) translateX(-18px) scale(.8);opacity:0}
+}
+/* ==================== LAYOUT ==================== */
+.app{max-width:520px;margin:0 auto;padding:14px 14px 110px;position:relative;z-index:1}
+.fade{animation:fadeUp .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ==================== HEADER ==================== */
+.hdr{
+  position:relative;border-radius:26px;padding:20px 18px;margin-bottom:16px;
+  background:linear-gradient(135deg,#0ea5e9 0%,#8b5cf6 50%,#ec4899 100%);
+  color:#fff;box-shadow:0 18px 40px -16px rgba(139,92,246,.65);
+  overflow:hidden;
+}
+.hdr::after{
+  content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.35),transparent 70%);
+  top:-90px;left:-40px;animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hdr h1{margin:0;font-size:20px;font-weight:900;letter-spacing:-.3px;position:relative;z-index:1}
+.hdr p{margin:4px 0 0;font-size:12.5px;opacity:.92;font-weight:400;position:relative;z-index:1}
+.hdr .badge{
+  display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:3px 12px;font-size:11.5px;font-weight:500;position:relative;z-index:1;
+  backdrop-filter:blur(6px);
+}
+
+/* ==================== CARDS ==================== */
+.card{
+  background:var(--card);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:22px;padding:18px;margin-bottom:14px;
+  box-shadow:0 12px 30px -18px rgba(30,41,59,.35);
+}
+.card-title{font-size:15px;font-weight:800;margin:0 0 10px;color:#1e293b;
+  display:flex;align-items:center;gap:8px}
+.card-title .dot{width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(135deg,var(--g1),var(--g3));flex:none}
+
+/* ==================== INPUTS ==================== */
+label.lbl{display:block;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:7px}
+input[type=text]{
+  width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);
+  background:rgba(255,255,255,.9);font-family:inherit;font-size:15px;color:var(--ink);
+  outline:none;transition:.25s;
+}
+input[type=text]:focus{border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.14)}
+
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+.chip{
+  flex:1 1 0;min-width:92px;padding:12px 8px;border-radius:16px;text-align:center;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.85);
+  font-family:inherit;font-size:13px;font-weight:600;color:#475569;cursor:pointer;
+  transition:.22s;
+}
+.chip:active{transform:scale(.96)}
+.chip.on{
+  background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff;border-color:transparent;
+  box-shadow:0 10px 22px -10px rgba(139,92,246,.8);
+}
+
+/* ==================== BUTTONS ==================== */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:15px 18px;border-radius:18px;border:none;cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#0ea5e9,#8b5cf6 55%,#ec4899);
+  box-shadow:0 16px 30px -14px rgba(139,92,246,.85);
+  transition:.2s;
+}
+.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 8px 18px -12px rgba(139,92,246,.85)}
+.btn.ghost{
+  background:rgba(255,255,255,.85);color:#475569;border:1.5px solid var(--line);
+  box-shadow:none;font-weight:700;font-size:14px;
+}
+.btn.ghost:active{background:#fff}
+.btn.sm{padding:11px 16px;font-size:13.5px;border-radius:14px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row .btn{flex:1}
+
+/* ==================== STEP HEADER ==================== */
+.prog{height:7px;border-radius:99px;background:rgba(15,23,42,.08);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899);
+  transition:width .5s cubic-bezier(.16,1,.3,1)}
+.stephead{margin-bottom:14px}
+.stepbadge{
+  display:inline-block;padding:4px 13px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:linear-gradient(135deg,rgba(14,165,233,.15),rgba(236,72,153,.15));
+  color:#7c3aed;border:1px solid rgba(139,92,246,.22);margin-bottom:8px;
+}
+.stephead h2{margin:0;font-size:18px;font-weight:900;color:#0f172a;letter-spacing:-.3px}
+.stephead p{margin:6px 0 0;font-size:13px;color:var(--muted);font-weight:400;line-height:1.85}
+
+/* ==================== HISTORY ==================== */
+.hist-txt{
+  font-size:14px;line-height:2.05;color:#334155;text-align:justify;
+  background:rgba(255,255,255,.7);border-radius:18px;padding:15px;
+  border:1px solid rgba(255,255,255,.9);
+}
+.vitals{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vital{
+  background:linear-gradient(135deg,#eff6ff,#fdf2f8);
+  border:1px solid rgba(139,92,246,.15);border-radius:14px;
+  padding:8px 12px;font-size:12px;font-weight:600;color:#475569;
+}
+.vital b{color:#7c3aed;font-weight:800;margin-right:5px}
+
+/* ==================== OPTIONS ==================== */
+.opt{
+  border-radius:18px;padding:13px 14px;margin-bottom:10px;cursor:pointer;
+  background:rgba(255,255,255,.85);border:1.5px solid var(--line);
+  transition:.2s;animation:fadeUp .35s both;
+}
+.opt:active{transform:scale(.985)}
+.opt .optrow{display:flex;align-items:flex-start;gap:11px}
+.opt .mark{
+  flex:none;width:23px;height:23px;border-radius:8px;margin-top:3px;
+  border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;transition:.2s;background:#fff;
+}
+.opt .mark.round{border-radius:50%}
+.opt.sel{border-color:transparent;box-shadow:0 10px 24px -14px rgba(30,41,59,.5)}
+.opt.sel.ok{background:linear-gradient(135deg,rgba(16,185,129,.09),rgba(255,255,255,.9));border-color:rgba(16,185,129,.35)}
+.opt.sel.no{background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(255,255,255,.9));border-color:rgba(244,63,94,.32)}
+.opt.sel.ok .mark{background:linear-gradient(135deg,#10b981,#059669);border-color:transparent}
+.opt.sel.no .mark{background:linear-gradient(135deg,#fb7185,#e11d48);border-color:transparent}
+.opt .otxt{font-size:14px;font-weight:600;color:#1e293b;line-height:1.85;flex:1}
+.opt.locked{cursor:default}
+
+.fb{
+  margin-top:10px;padding:11px 13px;border-radius:14px;font-size:12.8px;line-height:1.9;
+  font-weight:500;animation:fadeUp .3s both;text-align:justify;
+}
+.fb.ok{background:var(--okbg);color:#065f46;border-right:3.5px solid #10b981}
+.fb.no{background:var(--nobg);color:#9f1239;border-right:3.5px solid #f43f5e}
+.fb .tag{font-weight:900;display:block;margin-bottom:3px;font-size:12px}
+
+/* ==================== RESULT CARDS ==================== */
+.resgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rescard{
+  background:rgba(255,255,255,.9);border-radius:17px;padding:12px;
+  border:1px solid var(--line);position:relative;overflow:hidden;
+  animation:fadeUp .4s both;
+}
+.rescard::before{content:"";position:absolute;inset:0;opacity:.07;
+  background:linear-gradient(135deg,#0ea5e9,#ec4899)}
+.rescard .rl{font-size:11.5px;color:var(--muted);font-weight:600;position:relative}
+.rescard .rv{font-size:17px;font-weight:900;margin-top:3px;position:relative;letter-spacing:-.3px}
+.rescard .ru{font-size:10.5px;font-weight:600;opacity:.6;margin-right:3px}
+.rescard .rbar{height:5px;border-radius:99px;background:rgba(15,23,42,.08);margin-top:8px;overflow:hidden;position:relative}
+.rescard .rbar i{display:block;height:100%;border-radius:99px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.rescard.low .rv{color:#0284c7} .rescard.low .rbar i{background:linear-gradient(90deg,#38bdf8,#0284c7)}
+.rescard.high .rv{color:#e11d48} .rescard.high .rbar i{background:linear-gradient(90deg,#fb7185,#e11d48)}
+.rescard.norm .rv{color:#059669} .rescard.norm .rbar i{background:linear-gradient(90deg,#34d399,#059669)}
+.rescard.wide{grid-column:1/-1}
+.rescard.wide .rv{font-size:13.5px;font-weight:700;line-height:1.9}
+
+/* ==================== CASE LIST ==================== */
+.casecard{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:right;
+  padding:15px;border-radius:20px;margin-bottom:11px;cursor:pointer;
+  background:var(--card);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 10px 26px -18px rgba(30,41,59,.5);
+  font-family:inherit;transition:.22s;animation:fadeUp .4s both;
+}
+.casecard:active{transform:scale(.98)}
+.casecard .emoji{
+  flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;
+  justify-content:center;font-size:23px;
+  background:linear-gradient(135deg,#e0f2fe,#fae8ff);
+  border:1px solid rgba(139,92,246,.15);
+}
+.casecard .ci{flex:1;min-width:0}
+.casecard .cnum{font-size:11px;font-weight:800;color:#8b5cf6;letter-spacing:.3px}
+.casecard .cttl{font-size:13.8px;font-weight:700;color:#1e293b;margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.casecard .csc{
+  flex:none;font-size:12px;font-weight:900;padding:6px 11px;border-radius:12px;
+  background:rgba(15,23,42,.05);color:#94a3b8;
+}
+.casecard .csc.done{background:linear-gradient(135deg,#10b981,#059669);color:#fff;
+  box-shadow:0 8px 18px -10px rgba(16,185,129,.9)}
+
+/* ==================== SCORE ==================== */
+.ring{position:relative;width:150px;height:150px;margin:6px auto 14px}
+.ring svg{transform:rotate(-90deg)}
+.ring .bgc{stroke:rgba(15,23,42,.08)}
+.ring .fgc{stroke:url(#gr);stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1)}
+.ring .val{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;
+}
+.ring .val b{font-size:32px;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(135deg,#0ea5e9,#8b5cf6,#ec4899);
+  -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.ring .val span{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+
+.breakdown{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.brow{display:flex;align-items:center;gap:10px;font-size:12.5px}
+.brow .bl{flex:none;width:112px;color:#475569;font-weight:600}
+.brow .bprog{flex:1;height:8px;border-radius:99px;background:rgba(15,23,42,.07);overflow:hidden}
+.brow .bprog i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#0ea5e9,#8b5cf6);transition:width .9s cubic-bezier(.16,1,.3,1)}
+.brow .bv{flex:none;width:54px;text-align:left;font-weight:800;color:#1e293b;font-size:12px}
+
+/* ==================== REPORT ==================== */
+.reprow{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:15px;
+  background:rgba(255,255,255,.75);border:1px solid var(--line);margin-bottom:8px;
+  font-size:13px;
+}
+.reprow .rn{flex:none;width:26px;height:26px;border-radius:9px;display:flex;
+  align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#0ea5e9,#8b5cf6)}
+.reprow .rt{flex:1;font-weight:600;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reprow .rs{flex:none;font-weight:900;font-size:13px;color:#7c3aed}
+.reprow .rs.na{color:#cbd5e1;font-weight:700;font-size:11.5px}
+.datebar{
+  text-align:center;font-size:12.5px;font-weight:700;color:#7c3aed;
+  background:linear-gradient(135deg,rgba(14,165,233,.10),rgba(236,72,153,.10));
+  border:1px solid rgba(139,92,246,.18);border-radius:14px;padding:10px;margin-bottom:14px;
+}
+
+/* ==================== VOICE FAB ==================== */
+.fab{
+  position:fixed;bottom:20px;left:20px;z-index:50;width:56px;height:56px;
+  border-radius:50%;border:none;cursor:pointer;font-size:22px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0ea5e9,#8b5cf6,#ec4899);
+  box-shadow:0 14px 30px -10px rgba(139,92,246,.85);color:#fff;
+  transition:.25s;
+}
+.fab:active{transform:scale(.92)}
+.fab.off{background:linear-gradient(135deg,#cbd5e1,#94a3b8);box-shadow:0 10px 22px -12px rgba(100,116,139,.8)}
+.fab.on::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(139,92,246,.55);animation:pulse 1.7s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+
+/* ==================== MISC ==================== */
+.tiny{font-size:11.5px;color:#94a3b8;text-align:center;margin-top:16px;line-height:1.9}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#0f172a;color:#fff;padding:11px 20px;border-radius:14px;font-size:13px;
+  font-weight:600;opacity:0;transition:.35s;z-index:99;pointer-events:none;
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.6);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="cells">
+  <span class="cell c1"></span><span class="cell c2"></span><span class="cell c3"></span>
+  <span class="cell c4"></span><span class="cell c5"></span>
+</div>
+
+<div id="app"></div>
+<button id="fab" class="fab off" title="پخش صوتی">🔊</button>
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================
+   1) DATA  —  ۱۰ کیس بالینی
+   ========================================================= */
+const o = (t,c,f) => ({t,c,f});
+
+const CASES = [
+/* ---------- CASE 1 ---------- */
+{
+  id:1, emoji:'🩸', title:'شیرخوار با رنگ‌پریدگی و بی‌قراری',
+  history:{
+    text:'شیرخوار ۱۸ ماهه پسر، با شکایت رنگ‌پریدگی تدریجی از حدود ۳ ماه پیش و بی‌قراری و کاهش تمایل به بازی ارجاع شده است. کودک تا ۶ ماهگی از شیر مادر تغذیه می‌کرده و پس از آن عمده تغذیه او شیر گاو و فرنی‌های آردی بوده است. مصرف گوشت، مرغ و حبوبات بسیار کم بوده است. اجابت مزاج طبیعی و بدون خون در مدفوع. سابقه بستری قبلی ندارد. سه خواهر و برادر بزرگ‌تر سالم هستند و خانواده در شهرستان سکونت دارند.',
+    vitals:[{l:'ضربان قلب',v:'۱۲۸/دقیقه'},{l:'تنفس',v:'۳۲/دقیقه'},{l:'دما',v:'۳۷.۰°C'},{l:'فشار خون',v:'۹۰/۵۵ mmHg'},{l:'SpO₂',v:'۹۷٪'},{l:'وزن',v:'۱۰ کیلوگرم (صدک ۲۵)'},{l:'قد',v:'۸۰ سانتی‌متر (صدک ۲۵)'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را در این کودک انجام می‌دهید؟ (چند گزینه صحیح است)',options:[
+    o('بررسی رنگ ملتحمه، مخاط دهان و کف دست',true,'ارزیابی رنگ ملتحمه و کف دست از حساس‌ترین و در دسترس‌ترین روش‌های بالینی برای تخمین شدت کم‌خونی است و در هر کودک با رنگ‌پریدگی باید انجام شود.'),
+    o('اندازه‌گیری شاخص‌های رشد و ارزیابی وضعیت تغذیه',true,'ثبت وزن، قد و دور سر در کنار بررسی الگوی تغذیه، اطلاعات پایه‌ای برای تحلیل علت کم‌خونی در شیرخوار فراهم می‌کند.'),
+    o('سمع قلب برای بررسی وجود سوفل',true,'در کم‌خونی با هموگلوبین پایین ممکن است سوفل جریان خون شنیده شود؛ ثبت آن به ارزیابی همودینامیک کودک کمک می‌کند.'),
+    o('لمس کبد و طحال',true,'لمس کبد و طحال بخشی از معاینه استاندارد کودک با کم‌خونی است و می‌تواند جهت‌گیری تشخیصی را تغییر دهد.'),
+    o('بررسی ناخن‌ها از نظر شکنندگی و تغییر شکل',true,'بررسی ناخن‌ها یافته‌ای مکمل درباره مزمن بودن کم‌خونی و وضعیت تغذیه‌ای در اختیار قرار می‌دهد.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'اندازه‌گیری فشار ورید ژوگولار در شیرخوار بی‌قرار و در شرایط غیراستاندارد قابل اعتماد نیست و کاربرد بالینی معمول ندارد.'),
+    o('معاینه رکتال',false,'در غیاب خونریزی گوارشی آشکار، معاینه رکتال در این شیرخوار تحمیل‌کننده و غیرضروری است.'),
+    o('بررسی کامل مفاصل از نظر تورم و محدودیت حرکت',false,'در این شرح حال شکایت مفصلی مطرح نیست؛ معاینه سیستماتیک مفاصل در این مرحله اطلاعات افزوده‌ای نمی‌دهد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'کودک ۱۸ ماهه است و آزمون‌های تعادل در این سن قابل انجام و مرتبط با شکایت اصلی نیست.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها را در گام نخست درخواست می‌کنید؟',options:[
+    o('شمارش کامل خون (CBC) با شمارش افتراقی و ایندکس‌های گلبول قرمز (MCV، MCH، RDW)',true,'الگوی گلبول قرمز پایه‌ای‌ترین سرنخ در ارزیابی کم‌خونی است و بدون آن نمی‌توان مسیر افتراقی را تعیین کرد.'),
+    o('شمارش رتیکولوسیت',true,'رتیکولوسیت پاسخ مغز استخوان را نشان می‌دهد و کم‌خونی را به دو دسته کاهش تولید و افزایش تخریب تقسیم می‌کند.'),
+    o('اسمیر خون محیطی',true,'بررسی مورفولوژی گلبول‌ها یافته‌هایی مانند هیپوکرومی، میکروسیتوز، شیستوسیت و بلاست را آشکار می‌کند.'),
+    o('آهن سرم، فریتین، TIBC و اشباع ترانسفرین',true,'این مجموعه، وضعیت ذخایر آهن بدن را به‌طور مستقیم ارزیابی می‌کند و در کم‌خونی میکروسیتیک ضروری است.'),
+    o('بیلی‌روبین توتال و غیرمستقیم، LDH و هاپتوگلوبین',true,'این آزمایش‌ها به‌سرعت وجود همولیز را تأیید یا رد می‌کنند و در ارزیابی اولیه کم‌خونی ارزشمندند.'),
+    o('الکتروفورز هموگلوبین',false,'در گام نخست ارزیابی کم‌خونی میکروسیتیک ضروری نیست و معمولاً پس از بررسی ذخایر آهن و در صورت شک به هموگلوبینوپاتی درخواست می‌شود.'),
+    o('تست کومبس مستقیم',false,'در غیاب شواهد بالینی همولیز (زردی، ادرار تیره، بزرگی طحال) این تست در گام اول کمکی نمی‌کند.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در ارزیابی کم‌خونی جایگاهی ندارد و تنها در شک به اختلالات چرخه اوره کاربرد دارد.'),
+    o('سطح ویتامین B12 و فولات',false,'در کودکی با MCV پایین، کمبود این ویتامین‌ها مطرح نیست و درخواست آن‌ها در گام اول ضرورتی ندارد.'),
+    o('کشت خون',false,'در کودکی که تب و علائم سپسیس ندارد، کشت خون در ارزیابی کم‌خونی بدون تب کاربرد ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۷.۲',u:'g/dL',s:'low',p:52},
+    {l:'MCV',v:'۶۲',u:'fL',s:'low',p:35},
+    {l:'MCH',v:'۱۹',u:'pg',s:'low',p:38},
+    {l:'RDW',v:'۱۸',u:'٪',s:'high',p:78},
+    {l:'RBC',v:'۴.۶',u:'×۱۰⁶/µL',s:'norm',p:55},
+    {l:'WBC',v:'۷.۵',u:'×۱۰³/µL',s:'norm',p:50},
+    {l:'پلاکت',v:'۴۱۰',u:'×۱۰³/µL',s:'high',p:82},
+    {l:'رتیکولوسیت',v:'۰.۸',u:'٪',s:'low',p:18},
+    {l:'فریتین',v:'۸',u:'ng/mL',s:'low',p:12},
+    {l:'آهن سرم',v:'۲۸',u:'µg/dL',s:'low',p:15},
+    {l:'TIBC',v:'۴۸۰',u:'µg/dL',s:'high',p:88},
+    {l:'اشباع ترانسفرین',v:'۶',u:'٪',s:'low',p:8},
+    {l:'اسمیر خون محیطی',v:'گلبول‌های میکروسیتیک و هیپوکروم، آنیزوسیتوز واضح، سلول‌های مدادی‌شکل؛ بدون بلاست و بدون شیستوسیت',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در فهرست افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('کم‌خونی فقر آهن',true,'الگوی میکروسیتیک هیپوکروم همراه با RDW بالا، فریتین پایین و اشباع ترانسفرین پایین، این گزینه را در صدر افتراقی‌ها قرار می‌دهد.'),
+    o('تالاسمی بتا مینور',true,'تالاسمی مینور نیز کم‌خونی میکروسیتیک می‌دهد و باید در افتراقی قرار گیرد؛ هرچند الگوی RBC و RDW در آن متفاوت است.'),
+    o('کم‌خونی بیماری مزمن',true,'در التهاب مزمن نیز کم‌خونی میکروسیتیک دیده می‌شود؛ افتراق آن بر پایه فریتین و اشباع ترانسفرین انجام می‌شود.'),
+    o('مسمومیت با سرب',true,'در کودک نوپا با الگوی میکروسیتیک و پاسخ نامناسب، مسمومیت با سرب باید در افتراقی لحاظ شود.'),
+    o('کم‌خونی همولیتیک خودایمن',false,'در همولیز خودایمن انتظار رتیکولوسیت بالا، LDH بالا و هاپتوگلوبین پایین داریم؛ این یافته‌ها با تصویر فعلی همخوان نیست.'),
+    o('لوسمی حاد',false,'در لوسمی حاد انتظار سلول‌های نابالغ در اسمیر و درگیری چند رده سلولی داریم؛ اسمیر این کودک چنین یافته‌ای ندارد.'),
+    o('کم‌خونی آپلاستیک',false,'در آپلازی معمولاً چند رده سلولی درگیر و MCV طبیعی یا بالا است؛ اینجا تنها رده قرمز با MCV پایین درگیر است.'),
+    o('کمبود G6PD',false,'کمبود G6PD با حملات همولیز حاد و رتیکولوسیت بالا تظاهر می‌کند و با الگوی مزمن و بدون شواهد همولیز این کودک سازگار نیست.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('کم‌خونی فقر آهن',true,'همراهی کم‌خونی میکروسیتیک هیپوکروم با فریتین پایین، اشباع ترانسفرین پایین، TIBC بالا و RDW بالا، سازگارترین تصویر با این گزینه است.'),
+    o('تالاسمی بتا مینور',false,'در تالاسمی مینور معمولاً RDW طبیعی، RBC بالا و ذخایر آهن طبیعی یا بالا دیده می‌شود؛ این الگو با یافته‌های این کودک همخوان نیست.'),
+    o('کم‌خونی بیماری مزمن',false,'در بیماری مزمن فریتین طبیعی یا بالا و TIBC پایین است؛ در این کودک دقیقاً برعکس آن دیده می‌شود.'),
+    o('کم‌خونی همولیتیک خودایمن',false,'رتیکولوسیت پایین، LDH طبیعی و اسمیر بدون اسفروسیت یا شیستوسیت، این گزینه را رد می‌کند.'),
+    o('لوسمی حاد',false,'نبود بلاست در اسمیر، شمارش افتراقی طبیعی و نبود هپاتواسپلنومگالی، این گزینه را نامحتمل می‌کند.'),
+    o('مسمومیت با سرب',false,'در مسمومیت با سرب معمولاً بار آهن طبیعی است و علائم عصبی یا گوارشی همراه دیده می‌شود؛ اینجا ذخایر آهن به‌شدت پایین است.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('تجویز آهن خوراکی با دوز درمانی و ادامه تا چند ماه پس از اصلاح هموگلوبین',true,'درمان استاندارد کمبود آهن، مکمل خوراکی با دوز درمانی است و باید تا بازسازی کامل ذخایر ادامه یابد.'),
+    o('اصلاح رژیم غذایی و آموزش تغذیه به خانواده',true,'کاهش مصرف شیر گاو و افزودن منابع آهن‌دار به رژیم، بخش جدایی‌ناپذیر درمان و پیشگیری از عود است.'),
+    o('بررسی و درمان یبوست ناشی از مکمل آهن',true,'یبوست از عوارض شایع مکمل آهن است و مدیریت آن به تداوم درمان کمک می‌کند.'),
+    o('پیگیری شمارش خون و رتیکولوسیت برای ارزیابی پاسخ درمانی',true,'پاسخ رتیکولوسیتی معمولاً ظرف ۱ تا ۲ هفته ارزیابی می‌شود و تأییدکننده صحت درمان است.'),
+    o('بررسی علل خونریزی پنهان در صورت عدم پاسخ به درمان',true,'در صورت پاسخ ناکافی به آهن خوراکی، باید به فکر خونریزی گوارشی پنهان یا علل دیگر بود.'),
+    o('تزریق خون فوری',false,'در کودک پایدار با هموگلوبین ۷.۲ و بدون علائم نارسایی قلبی، تزریق خون اندیکاسیون ندارد.'),
+    o('شروع کورتیکواستروئید سیستمیک',false,'کورتیکواستروئید در کم‌خونی ناشی از کمبود آهن جایگاهی ندارد و می‌تواند تشخیص را منحرف کند.'),
+    o('شروع هیدروکسی‌اوره',false,'هیدروکسی‌اوره در هموگلوبینوپاتی‌های خاص کاربرد دارد و در این تصویر بالینی اندیکاسیون ندارد.'),
+    o('اسپلنکتومی',false,'اسپلنکتومی در کم‌خونی‌های همولیتیک مقاوم یا اختلالات خاص کاربرد دارد و در این کودک اندیکاسیون ندارد.')
+  ]}
+},
+
+/* ---------- CASE 2 ---------- */
+{
+  id:2, emoji:'🧬', title:'کودک ۴ ساله با کم‌خونی مزمن و بزرگی شکم',
+  history:{
+    text:'پسر ۴ ساله با رنگ‌پریدگی مزمن از حدود ۶ ماهگی، ضعف و بی‌اشتهایی، و بزرگ شدن تدریجی شکم. از ۱۸ ماهگی در مرکز دیگری هر ۳ تا ۴ هفته تزریق خون دریافت می‌کرده است. والدین نسبت فامیلی دارند و خواهر ۷ ساله او با وضعیت مشابه تحت درمان است. رشد کودک کند شده و وزن‌گیری ضعیف بوده است.',
+    vitals:[{l:'ضربان قلب',v:'۱۱۸/دقیقه'},{l:'تنفس',v:'۲۸/دقیقه'},{l:'دما',v:'۳۷.۱°C'},{l:'فشار خون',v:'۹۵/۶۰ mmHg'},{l:'وزن',v:'۱۴ کیلوگرم (صدک ۳)'},{l:'قد',v:'۹۲ سانتی‌متر (صدک ۵)'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('بررسی رنگ ملتحمه و یرقان صلبیه',true,'ارزیابی شدت رنگ‌پریدگی و زردی، شدت کم‌خونی و بار همولیز را به‌طور بالینی تخمین می‌زند.'),
+    o('لمس کبد و طحال و اندازه‌گیری فاصله طحال از لبه دنده',true,'اندازه‌گیری دقیق بزرگی طحال و کبد برای پیگیری روند بیماری و تصمیم‌گیری درمانی ضروری است.'),
+    o('بررسی تغییرات صورت و استخوان‌های جمجمه و صورت',true,'در کم‌خونی مزمن شدید، گسترش فضای مغز استخوان می‌تواند تغییرات مشخص در صورت و استخوان‌ها ایجاد کند.'),
+    o('سمع قلب و ریه',true,'سوفل جریان خون و علائم نارسایی قلبی در کم‌خونی مزمن شایع است و باید ارزیابی شود.'),
+    o('ثبت شاخص‌های رشد و آنتروپومتری',true,'کندی رشد یکی از پیامدهای مهم کم‌خونی مزمن و اضافه‌بار آهن است و باید مستند شود.'),
+    o('بررسی رنگ پوست از نظر تیرگی یا برنز شدن',true,'تیرگی پوست می‌تواند نشانه تجمع آهن در بافت‌ها باشد و در پایش عوارض تزریق مکرر اهمیت دارد.'),
+    o('معاینه کامل نورولوژیک و بررسی رفلکس‌ها',false,'در این شرح حال شکایت نورولوژیک مطرح نیست؛ معاینه عصبی کامل در این مرحله اولویت ندارد.'),
+    o('بررسی تورم و حساسیت مفاصل',false,'بدون شکایت مفصلی، معاینه سیستماتیک مفاصل اطلاعات افزوده‌ای به ارزیابی نمی‌دهد.'),
+    o('اوتوسکوپی',false,'معاینه گوش در غیاب علائم عفونت گوش یا کاهش شنوایی در این مرحله ضرورتی ندارد.'),
+    o('بررسی علامت ریباند شکمی',false,'در شکم نرم و بدون درد، بررسی علامت ریباند تحمیل‌کننده و بی‌فایده است.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با ایندکس‌های گلبول قرمز',true,'الگوی گلبول قرمز پایه تفسیر کم‌خونی است و شدت و نوع آن را مشخص می‌کند.'),
+    o('الکتروفورز هموگلوبین یا HPLC',true,'برای شناسایی نوع هموگلوبینوپاتی و تعیین نسبت‌های هموگلوبین، این آزمایش تعیین‌کننده است.'),
+    o('شمارش رتیکولوسیت',true,'رتیکولوسیت بالا نشان‌دهنده پاسخ مغز استخوان و وجود همولیز یا خونریزی فعال است.'),
+    o('بیلی‌روبین توتال و غیرمستقیم، LDH',true,'این آزمایش‌ها بار همولیز را کمی می‌کنند و در پیگیری روند بیماری ارزشمندند.'),
+    o('سطح فریتین سرم',true,'اندازه‌گیری پایه فریتین برای پایش بار آهن و تصمیم‌گیری درباره شلاتور ضروری است.'),
+    o('اسمیر خون محیطی',true,'بررسی مورفولوژی گلبول‌ها می‌تواند یافته‌هایی مانند سلول‌های هدف و استیپلینگ بازوفیلیک را نشان دهد.'),
+    o('کشت خون',false,'در کودکی که تب و علائم عفونت فعال ندارد، کشت خون در ارزیابی اولیه ضرورتی ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در ارزیابی این کودک هیچ جایگاهی ندارد.'),
+    o('تست کومبس مستقیم',false,'در کم‌خونی مزمن میکروسیتیک بدون شواهد همولیز خودایمن، تست کومبس اولویت ندارد.'),
+    o('اندازه‌گیری سرمی مس',false,'سطح مس در ارزیابی روتین کم‌خونی مزمن جایگاهی ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۶.۸',u:'g/dL',s:'low',p:48},
+    {l:'MCV',v:'۶۲',u:'fL',s:'low',p:35},
+    {l:'MCH',v:'۲۰',u:'pg',s:'low',p:40},
+    {l:'RDW',v:'۱۵',u:'٪',s:'norm',p:55},
+    {l:'RBC',v:'۵.۸',u:'×۱۰⁶/µL',s:'high',p:85},
+    {l:'رتیکولوسیت',v:'۶',u:'٪',s:'high',p:80},
+    {l:'پلاکت',v:'۱۸۰',u:'×۱۰³/µL',s:'norm',p:50},
+    {l:'WBC',v:'۸.۲',u:'×۱۰³/µL',s:'norm',p:52},
+    {l:'بیلی‌روبین توتال',v:'۲.۸',u:'mg/dL',s:'high',p:74},
+    {l:'فریتین',v:'۶۲۰',u:'ng/mL',s:'high',p:92},
+    {l:'HbF',v:'۷۸',u:'٪',s:'high',p:90},
+    {l:'HbA',v:'۱۲',u:'٪',s:'low',p:20},
+    {l:'اسمیر خون محیطی',v:'سلول‌های هدف، استیپلینگ بازوفیلیک، آنیزوپویکیوز؛ بدون بلاست',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('تالاسمی بتا ماژور',true,'کم‌خونی میکروسیتیک شدید وابسته به تزریق از شیرخوارگی همراه با HbF بسیار بالا و نسبت غیرطبیعی هموگلوبین‌ها، این گزینه را در صدر قرار می‌دهد.'),
+    o('کم‌خونی فقر آهن',true,'فقر آهن شایع‌ترین علت کم‌خونی میکروسیتیک در کودکان است و باید همیشه در افتراقی اولیه باشد؛ هرچند الگوی هموگلوبین آن را رد می‌کند.'),
+    o('کم‌خونی بیماری مزمن',true,'در التهاب مزمن نیز کم‌خونی میکروسیتیک دیده می‌شود و افتراق آن با بررسی ذخایر آهن و هموگلوبین انجام می‌شود.'),
+    o('کم‌خونی همولیتیک خودایمن',false,'در همولیز خودایمن کومبس مثبت است و اسمیر اسفروسیت نشان می‌دهد؛ الگوی هموگلوبین نیز در آن تغییر نمی‌کند.'),
+    o('اسفروسیتوز ارثی',false,'در اسفروسیتوز ارثی MCV معمولاً طبیعی یا کمی بالاست و اسمیر اسفروسیت فراوان دارد؛ اینجا MCV به‌شدت پایین است.'),
+    o('لوسمی حاد',false,'نبود بلاست در اسمیر و شمارش افتراقی طبیعی، این گزینه را نامحتمل می‌کند.'),
+    o('کم‌خونی آپلاستیک',false,'در آپلازی چند رده سلولی درگیر است و MCV بالا یا طبیعی دیده می‌شود؛ اینجا تنها رده قرمز درگیر است.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('تالاسمی بتا ماژور',true,'کم‌خونی میکروسیتیک شدید وابسته به تزریق از اوایل شیرخوارگی، هپاتواسپلنومگالی، HbF بسیار بالا و HbA پایین، سازگارترین تصویر با این گزینه است.'),
+    o('تالاسمی بتا مینور',false,'در مینور، HbA غالب است و بیمار معمولاً بدون نیاز به تزریق خون و با رشد طبیعی است؛ این تصویر بالینی شدت بیشتری دارد.'),
+    o('کم‌خونی فقر آهن شدید',false,'فریتین بسیار بالا و هموگلوبین غیرطبیعی با HbF بالا، فقر آهن را رد می‌کند.'),
+    o('اسفروسیتوز ارثی',false,'MCV پایین شدید و نبود اسفروسیت در اسمیر، این گزینه را نامحتمل می‌کند.'),
+    o('کم‌خونی بیماری مزمن',false,'بار آهن پایین یا طبیعی و MCV خفیف‌تر در بیماری مزمن انتظار می‌رود؛ الگوی هموگلوبین این کودک متفاوت است.'),
+    o('لوسمی حاد',false,'نبود بلاست و شمارش افتراقی طبیعی، این گزینه را رد می‌کند.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('برنامه تزریق خون منظم هر ۳ تا ۴ هفته با هدف حفظ هموگلوبین پیش از تزریق',true,'تزریق منظم خون، اکسیژن‌رسانی بافتی را حفظ کرده و از گسترش بیش‌ازحد مغز استخوان جلوگیری می‌کند.'),
+    o('شروع شلاتور آهن پس از تأیید بار آهن اضافی',true,'تزریق مکرر خون به اضافه‌بار آهن می‌انجامد و شلاتور برای پیشگیری از آسیب اندام‌های حیاتی ضروری است.'),
+    o('تجویز مکمل اسید فولیک',true,'در افزایش فعالیت مغز استخوان، مصرف فولات بالا می‌رود و مکمل آن به پیشگیری از کمبود کمک می‌کند.'),
+    o('واکسیناسیون کامل و بررسی سرولوژی هپاتیت و CMV پیش از شروع تزریق مکرر',true,'بیمار دریافت‌کننده مکرر خون در معرض عفونت‌های منتقله است و واکسیناسیون و غربالگری ضروری است.'),
+    o('بررسی گزینه پیوند سلول‌های بنیادی هماتوپوئتیک در بیمار واجد شرایط',true,'پیوند، تنها درمان قطعی این وضعیت است و باید در زمان مناسب و با مشاوره تخصصی بررسی شود.'),
+    o('اسپلنکتومی در صورت افزایش نیاز تزریقی یا هایپراسپلنیسم',true,'در مواردی که نیاز به تزریق به‌طور معناداری افزایش یابد، برداشتن طحال می‌تواند بخشی از برنامه درمانی باشد.'),
+    o('شروع فوری پردنیزولون',false,'کورتیکواستروئید در این وضعیت نه‌تنها بی‌اثر است بلکه می‌تواند عوارض ایجاد کند.'),
+    o('تجویز آهن خوراکی',false,'ذخایر آهن این کودک بالا است و تجویز آهن نه‌تنها بی‌فایده بلکه مضر است.'),
+    o('شیمی‌درمانی با متوترکسات',false,'متوترکسات در این تصویر بالینی اندیکاسیون ندارد و می‌تواند سمیت ایجاد کند.'),
+    o('محدود کردن تزریق خون به موارد symptomatic شدید',false,'در این وضعیت، تزریق منظم بخش پایه درمان است و محدود کردن آن به موارد شدید باعث پیشرفت عوارض می‌شود.')
+  ]}
+},
+
+/* ---------- CASE 3 ---------- */
+{
+  id:3, emoji:'🦴', title:'کودک ۶ ساله با درد شدید استخوانی و تب',
+  history:{
+    text:'پسر ۶ ساله با سابقه کم‌خونی همولیتیک مزمن، از ۲ روز پیش درد شدید در دست‌ها، پاها و ناحیه پشت، تب ۳۸.۸ درجه و بی‌قراری. کودک از دیروز مایعات کمتری نوشیده و اشتهایش کاهش یافته است. یک هفته پیش عفونت تنفسی فوقانی داشته است. سابقه بستری قبلی به دلیل درد مشابه وجود دارد.',
+    vitals:[{l:'ضربان قلب',v:'۱۳۲/دقیقه'},{l:'تنفس',v:'۳۴/دقیقه'},{l:'دما',v:'۳۸.۸°C'},{l:'فشار خون',v:'۱۰۰/۶۲ mmHg'},{l:'SpO₂',v:'۹۴٪'},{l:'وزن',v:'۲۰ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را در این کودک انجام می‌دهید؟',options:[
+    o('ارزیابی کامل علائم حیاتی و اشباع اکسیژن',true,'در هر کودک با درد شدید و تب، ابتدا باید ثبات همودینامیک و اکسیژن‌رسانی ارزیابی شود.'),
+    o('ارزیابی شدت درد با معیار عددی یا چهره‌ای',true,'کمی‌سازی شدت درد، پایه تصمیم‌گیری برای شروع و تنظیم مسکن است و باید مستند شود.'),
+    o('بررسی وضعیت هیدراسیون (مخاط، تورگور، نبض محیطی)',true,'دهیدراسیون یکی از محرک‌های مهم تشدید درد است و باید سریع شناسایی و اصلاح شود.'),
+    o('معاینه ریه و سمع قفسه سینه',true,'ارزیابی درگیری ریوی برای تشخیص به‌موقع عوارض ریوی ضروری است.'),
+    o('معاینه شکم برای بررسی حساسیت در ربع فوقانی راست و بزرگی طحال',true,'حساسیت RUQ و بزرگی طحال می‌تواند نشانه درگیری کبدی یا طحنی باشد و بر تصمیم درمانی اثر بگذارد.'),
+    o('بررسی دست‌ها و پاها از نظر تورم و محدودیت دامنه حرکت',true,'تورم و محدودیت حرکت از یافته‌های شایع درگیری استخوانی و مفصلی است و باید ثبت شود.'),
+    o('معاینه رکتال و بررسی تندرنس رکتوم',false,'در غیاب شکایت گوارشی یا خونریزی، معاینه رکتال در این کودک ضرورتی ندارد.'),
+    o('اوتوسکوپی',false,'معاینه گوش در غیاب علائم عفونت گوش، در این مرحله اولویت ندارد.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در کودک بی‌قرار و بدون اندیکاسیون، غیرقابل اعتماد و بی‌فایده است.'),
+    o('بررسی پایداری رباط‌های مفاصل',false,'ارزیابی رباطی در کودکی با درد استخوانی منتشر، یافته قابل توجهی به تشخیص اضافه نمی‌کند.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها و بررسی‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با شمارش افتراقی و شمارش رتیکولوسیت',true,'ارزیابی شدت کم‌خونی، پاسخ مغز استخوان و بررسی احتمالی عفونت ضروری است.'),
+    o('CRP و ESR',true,'این شاخص‌ها به تشخیص عفونت همراه و پایش پاسخ به درمان کمک می‌کنند.'),
+    o('کشت خون و کشت ادرار پیش از شروع آنتی‌بیوتیک',true,'در کودک تب‌دار با زمینه همولیز، شناسایی منبع عفونت پیش از آنتی‌بیوتیک اهمیت زیادی دارد.'),
+    o('رادیوگرافی قفسه سینه',true,'برای ارزیابی درگیری ریوی و رد عوارض تنفسی، تصویربرداری پایه ضروری است.'),
+    o('پانل متابولیک شامل BUN، کراتینین و الکترولیت‌ها',true,'ارزیابی عملکرد کلیه و اختلالات الکترولیتی در کودک با درد و کاهش دریافت مایعات اهمیت دارد.'),
+    o('LDH، بیلی‌روبین و هاپتوگلوبین',true,'این آزمایش‌ها شدت همولیز پایه و تغییرات آن را نشان می‌دهند.'),
+    o('گروه خونی و کراس‌مچ',true,'در بیماری که ممکن است به تزریق خون نیاز پیدا کند، تعیین گروه خون و آماده‌سازی خون ضروری است.'),
+    o('تکرار الکتروفورز هموگلوبین',false,'در بیماری با هموگلوبینوپاتی شناخته‌شده، تکرار الکتروفورز در فاز حاد اطلاعات جدیدی به همراه ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در ارزیابی این کودک کاربرد ندارد.'),
+    o('تست کومبس مستقیم',false,'در کم‌خونی همولیتیک مزمن شناخته‌شده بدون شک به خودایمنی، این تست در فاز حاد اولویت ندارد.'),
+    o('بیوپسی مغز استخوان',false,'در فاز حاد و در غیاب شواهد بدخیمی، بیوپسی مغز استخوان اندیکاسیون ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۷.۶',u:'g/dL',s:'low',p:54},
+    {l:'WBC',v:'۱۸.۵',u:'×۱۰³/µL',s:'high',p:85},
+    {l:'ANC',v:'۱۲',u:'×۱۰³/µL',s:'high',p:80},
+    {l:'پلاکت',v:'۲۲۰',u:'×۱۰³/µL',s:'norm',p:60},
+    {l:'رتیکولوسیت',v:'۱۲',u:'٪',s:'high',p:88},
+    {l:'CRP',v:'۸۵',u:'mg/L',s:'high',p:90},
+    {l:'LDH',v:'۶۲۰',u:'U/L',s:'high',p:78},
+    {l:'بیلی‌روبین توتال',v:'۳.۲',u:'mg/dL',s:'high',p:76},
+    {l:'هاپتوگلوبین',v:'کمتر از ۱۰',u:'mg/dL',s:'low',p:8},
+    {l:'SpO₂',v:'۹۴',u:'٪',s:'low',p:72},
+    {l:'رادیوگرافی قفسه سینه',v:'بدون انفیلتراسیون واضح؛ بدون افیوژن',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('بحران انسداد عروقی (وازواکلوزیو)',true,'درد شدید استخوانی و مفصلی همراه با تب و دهیدراسیون در زمینه کم‌خونی همولیتیک مزمن، این گزینه را در صدر قرار می‌دهد.'),
+    o('عفونت باکتریال همراه (استئومیلیت یا سپسیس)',true,'تب بالا و لکوسیتوز شدید می‌تواند نشانه عفونت هم‌زمان باشد و باید فعالانه بررسی شود.'),
+    o('سندرم قفسه سینه حاد',true,'در هر کودک با درد قفسه سینه و کاهش اشباع اکسیژن، این عارضه باید مدنظر باشد.'),
+    o('بحران تشدید کم‌خونی (سکوستراسیون طحنی یا بحران آپلاستیک)',true,'افت هموگلوبین نسبت به پایه و تغییرات شمارش سلولی می‌تواند نشانه این بحران‌ها باشد.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'شمارش پلاکت طبیعی است و پتشی یا خونریزی مخاطی وجود ندارد؛ این گزینه نامحتمل است.'),
+    o('لوسمی حاد',false,'نبود بلاست و شمارش افتراقی طبیعی، این گزینه را رد می‌کند.'),
+    o('آرتریت ایدیوپاتیک جوانان',false,'درگیری چند مفصلی مزمن با علائم صبحگاهی مشخصه این بیماری است؛ تصویر حاد فعلی با آن همخوان نیست.'),
+    o('همارتروز',false,'همارتروز معمولاً در اختلالات انعقادی و به‌دنبال تروما دیده می‌شود؛ اینجا اختلال انعقادی مطرح نیست.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('بحران انسداد عروقی (وازواکلوزیو) درد',true,'درد شدید استخوانی و مفصلی، تب، دهیدراسیون و زمینه کم‌خونی همولیتیک مزمن، سازگارترین تصویر با این گزینه است.'),
+    o('سندرم قفسه سینه حاد',false,'در این عارضه انفیلتراسیون ریوی جدید همراه با علائم تنفسی دیده می‌شود؛ رادیوگرافی فعلی چنین یافته‌ای ندارد.'),
+    o('سپسیس',false,'اگرچه تب و لکوسیتوز وجود دارد، ولی وضعیت همودینامیک پایدار و کانون عفونی مشخصی یافت نشده است؛ با این حال باید پایش شود.'),
+    o('بحران آپلاستیک',false,'در بحران آپلاستیک انتظار افت شدید رتیکولوسیت و لکوسیت داریم؛ اینجا رتیکولوسیت ۱۲٪ و لکوسیت بالا است.'),
+    o('استئومیلیت',false,'استئومیلیت معمولاً با درد موضعی محدود، تورم و تب تظاهر می‌کند؛ درد این کودک منتشر و چندناحیه‌ای است.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'شمارش پلاکت طبیعی و نبود پتشی، این گزینه را رد می‌کند.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('هیدراسیون وریدی محتاطانه',true,'اصلاح دهیدراسیون به کاهش ویسکوزیته و بهبود جریان خون کمک می‌کند؛ دوز باید محتاطانه باشد تا اضافه‌بار مایع ایجاد نشود.'),
+    o('کنترل درد با اپیوئید وریدی و در صورت نیاز استامینوفن',true,'درد شدید نیازمند مسکن مؤثر و به‌موقع است و تأخیر در کنترل درد عوارض ایجاد می‌کند.'),
+    o('اکسیژن‌درمانی در صورت هیپوکسمی',true,'اصلاح هیپوکسمی به کاهش انسداد عروقی و پیشگیری از عوارض ریوی کمک می‌کند.'),
+    o('بررسی و درمان عفونت همراه با کشت و آنتی‌بیوتیک تجربی در تب بالا',true,'تب بالا در این زمینه می‌تواند نشانه عفونت هم‌زمان باشد و باید سریع پوشش داده شود.'),
+    o('پایش علائم تنفسی و تکرار رادیوگرافی قفسه سینه',true,'پایش فعال به تشخیص زودهنگام عوارض ریوی کمک می‌کند.'),
+    o('شروع هیدروکسی‌اوره به‌عنوان درمان نگه‌دارنده طولانی‌مدت',true,'این دارو با افزایش هموگلوبین جنینی، تعداد بحران‌ها را کاهش می‌دهد و بخشی از مدیریت بلندمدت است.'),
+    o('تجویز فوری آهن وریدی',false,'در همولیز مزمن ذخایر آهن معمولاً بالا است و تجویز آهن می‌تواند مضر باشد.'),
+    o('تزریق پلاکت با وجود شمارش پلاکت طبیعی',false,'تزریق پلاکت در شمارش طبیعی نه‌تنها بی‌فایده است بلکه می‌تواند عوارض ایجاد کند.'),
+    o('اسپلنکتومی فوری',false,'اسپلنکتومی در فاز حاد بحران درد هیچ جایگاهی ندارد و خطر عفونت را بالا می‌برد.')
+  ]}
+},
+
+/* ---------- CASE 4 ---------- */
+{
+  id:4, emoji:'🟣', title:'کودک ۵ ساله با پتشی و کبودی ناگهانی',
+  history:{
+    text:'دختر ۵ ساله که از ۳ روز پیش پتشی‌های ریز در اندام‌ها و تنه و کبودی‌های خودبه‌خودی پیدا کرده است. یک نوبت اپیستاکسی خفیف داشته که خودبه‌خود بند آمده. بدون تب، بدون درد استخوان، بدون خونریزی گوارشی و بدون سردرد. دو هفته پیش عفونت ویروسی تنفسی داشته و حال عمومی‌اش خوب و بازیگوش است.',
+    vitals:[{l:'ضربان قلب',v:'۹۸/دقیقه'},{l:'تنفس',v:'۲۲/دقیقه'},{l:'دما',v:'۳۶.۹°C'},{l:'فشار خون',v:'۱۰۵/۶۵ mmHg'},{l:'SpO₂',v:'۹۹٪'},{l:'وزن',v:'۱۷ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('بررسی کامل پوست از نظر پتشی، پورپورا و اکیموز',true,'الگوی و پراکندگی ضایعات پوستی به تخمین شدت اختلال انعقادی کمک می‌کند و باید دقیق ثبت شود.'),
+    o('معاینه مخاط دهان و حلق از نظر زخم، وزیکول و خونریزی',true,'بررسی مخاط برای شناسایی خونریزی مخاطی و رد عفونت‌های همراه ضروری است.'),
+    o('لمس کبد و طحال و بررسی غدد لنفاوی',true,'وجود هپاتواسپلنومگالی یا لنفادنوپاتی می‌تواند مسیر تشخیصی را به سمت بدخیمی یا عفونت ببرد.'),
+    o('بررسی علائم خونریزی فعال (اپیستاکسی، ملنا، هماتمز، هماچوری)',true,'شناسایی خونریزی مخاطی یا داخلی برای تصمیم‌گیری درباره شدت درمان ضروری است.'),
+    o('ارزیابی وضعیت همودینامیک و علائم حیاتی',true,'ثبات همودینامیک تعیین‌کننده فوریت درمان است و باید در ابتدا ارزیابی شود.'),
+    o('بررسی مفاصل از نظر تورم و درد',true,'درد و تورم مفصل می‌تواند نشانه خونریزی داخل مفصلی باشد و باید رد شود.'),
+    o('معاینه رکتال',false,'در غیاب خونریزی گوارشی آشکار، معاینه رکتال تحمیل‌کننده و غیرضروری است.'),
+    o('اوتوسکوپی',false,'معاینه گوش در غیاب علائم عفونت گوش در این مرحله ضرورتی ندارد.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در کودکی با وضعیت همودینامیک پایدار و بدون اندیکاسیون، ارزشی ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'آزمون‌های تعادل در این شرح حال هیچ ارتباطی با شکایت اصلی ندارد.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با شمارش افتراقی، شمارش پلاکت و اسمیر خون محیطی',true,'پایه‌ای‌ترین بررسی برای افتراق کمبود پلاکت از اختلال عملکرد یا مصرف آن است.'),
+    o('گروه خونی و کراس‌مچ',true,'آماده‌سازی خون برای موارد خونریزی شدید یا افت هموگلوبین ضروری است.'),
+    o('PT، PTT، INR و فیبرینوژن',true,'بررسی انعقاد برای رد اختلالات انعقادی و مصرف پلاکت ضروری است.'),
+    o('شمارش رتیکولوسیت و LDH',true,'این آزمایش‌ها به ارزیابی همولیز همراه و شدت کم‌خونی کمک می‌کنند.'),
+    o('تست‌های عملکرد کبد و کلیه پایه',true,'ارزیابی پایه اندام‌ها برای تصمیم‌گیری درمانی و انتخاب دارو ضروری است.'),
+    o('سرولوژی HBV، HCV و HIV در صورت برنامه درمان با استروئید یا IVIG',true,'پیش از درمان‌های تعدیل‌کننده ایمنی، غربالگری عفونی لازم است.'),
+    o('آسپیراسیون مغز استخوان در همین مرحله',false,'در کودک با تصویر بالینی تیپیک و بدون یافته‌های هشدار، این اقدام ضروری نیست و تنها در موارد منتخب انجام می‌شود.'),
+    o('تست کومبس مستقیم',false,'در غیاب شواهد همولیز، این تست در ارزیابی اولیه اولویت ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در این ارزیابی هیچ جایگاهی ندارد.'),
+    o('کشت خون',false,'در کودکی که تب ندارد و حال عمومی‌اش خوب است، کشت خون ضرورتی ندارد.'),
+    o('آنتی‌بادی‌های ضدپلاکت در فاز حاد',false,'این آزمون در فاز حاد ارزش تشخیصی محدودی دارد و معمولاً در موارد مزمن یا منتخب کاربرد پیدا می‌کند.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۱۲.۵',u:'g/dL',s:'norm',p:70},
+    {l:'WBC',v:'۸.۱',u:'×۱۰³/µL',s:'norm',p:52},
+    {l:'پلاکت',v:'۱۲',u:'×۱۰³/µL',s:'low',p:8},
+    {l:'رتیکولوسیت',v:'۱.۲',u:'٪',s:'norm',p:32},
+    {l:'MCV',v:'۸۴',u:'fL',s:'norm',p:55},
+    {l:'PT',v:'۱۲',u:'ثانیه',s:'norm',p:50},
+    {l:'PTT',v:'۲۸',u:'ثانیه',s:'norm',p:48},
+    {l:'INR',v:'۱.۰',u:'',s:'norm',p:45},
+    {l:'LDH',v:'۲۱۰',u:'U/L',s:'norm',p:45},
+    {l:'سرولوژی',v:'HBsAg منفی، HCV Ab منفی، HIV Ab منفی',s:'norm',p:100,wide:true},
+    {l:'اسمیر خون محیطی',v:'پلاکت‌های درشت و اندک، بدون بلاست، بدون سلول غیرطبیعی',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('پورپورای ترومبوسیتوپنیک ایمنی',true,'ترومبوسیتوپنی منفرد با شمارش افتراقی طبیعی، هماتوکریت طبیعی و نبود هپاتواسپلنومگالی، این گزینه را در صدر قرار می‌دهد.'),
+    o('ترومبوسیتوپنی ثانویه به عفونت ویروسی',true,'سابقه عفونت تنفسی اخیر و حال عمومی خوب، این گزینه را به‌عنوان افتراقی مهم مطرح می‌کند.'),
+    o('لوسمی حاد',true,'هر ترومبوسیتوپنی در کودک باید تا رد بدخیمی بررسی شود؛ اسمیر و شمارش افتراقی برای همین منظور است.'),
+    o('ترومبوسیتوپنی ناشی از دارو',true,'مصرف داروهای جدید یا گیاهان دارویی می‌تواند ترومبوسیتوپنی ایجاد کند و باید در شرح حال جست‌وجو شود.'),
+    o('پورپورای ترومبوتیک ترومبوسیتوپنیک',false,'در این بیماری همولیز میکروآنژیوپاتیک و اختلال عملکرد چند اندام دیده می‌شود؛ اینجا اسمیر و LDH طبیعی است.'),
+    o('انعقاد داخل‌عروقی منتشر (DIC)',false,'PT و PTT طبیعی و فیبرینوژن طبیعی، این گزینه را رد می‌کند.'),
+    o('سندرم همولیتیک اورمیک',false,'در این سندرم کم‌خونی همولیتیک، ترومبوسیتوپنی و نارسایی کلیه دیده می‌شود؛ اینجا LDH و کراتینین طبیعی است.'),
+    o('ترومبوسیتوپنی ارثی',false,'سابقه خانوادگی و تاریخچه طولانی‌مدت لازم است؛ در این کودک، شروع ناگهانی و سابقه عفونت اخیر مطرح‌تر است.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('پورپورای ترومبوسیتوپنیک ایمنی',true,'ترومبوسیتوپنی منفرد و شدید با اسمیر طبیعی، بدون هپاتواسپلنومگالی و در زمینه عفونت ویروسی اخیر، سازگارترین تصویر با این گزینه است.'),
+    o('لوسمی حاد لنفوبلاستیک',false,'نبود بلاست در اسمیر، شمارش افتراقی طبیعی و نبود لنفادنوپاتی یا هپاتواسپلنومگالی، این گزینه را نامحتمل می‌کند.'),
+    o('ترومبوسیتوپنی ثانویه به DIC',false,'انعقاد طبیعی و فیبرینوژن طبیعی، DIC را رد می‌کند.'),
+    o('سندرم همولیتیک اورمیک',false,'طبیعی بودن LDH، اسمیر و عملکرد کلیه، این گزینه را رد می‌کند.'),
+    o('ترومبوسیتوپنی آپلاستیک',false,'شمارش گلبول سفید و هموگلوبین طبیعی است؛ در آپلازی انتظار درگیری چند رده سلولی داریم.'),
+    o('ترومبوسیتوپنی ناشی از دارو',false,'شرح حال دارویی مثبتی وجود ندارد و تصویر بالینی با این گزینه همخوانی کامل ندارد.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('آموزش والدین درباره علائم هشدار خونریزی و اقدامات پیشگیرانه',true,'آموزش خانواده برای شناسایی زودهنگام خونریزی مخاطی و مراجعه به‌موقع ضروری است.'),
+    o('پرهیز از ورزش‌های ضربه‌ای و داروهای ضدپلاکت مانند آسپرین و NSAID',true,'کاهش خطر ضربه و اجتناب از داروهای مؤثر بر پلاکت، خطر خونریزی را کاهش می‌دهد.'),
+    o('در صورت خونریزی مخاطی قابل توجه: IVIG یا کورتیکواستروئید سیستمیک',true,'این درمان‌ها با تعدیل ایمنی، افزایش پلاکت را تسریع می‌کنند و در موارد علامت‌دار اندیکاسیون دارند.'),
+    o('در خونریزی شدید یا تهدیدکننده حیات: IVIG + متیل‌پردنیزولون + ترانسفوزیون پلاکت',true,'در موارد شدید، ترکیب این اقدامات برای کنترل سریع خونریزی به کار می‌رود.'),
+    o('پیگیری سرپایی شمارش پلاکت',true,'پایش منظم پلاکت برای ارزیابی روند بیماری و تصمیم‌گیری درمانی لازم است.'),
+    o('ترانسفوزیون پلاکت به‌صورت روتین',false,'تزریق پلاکت روتین در این وضعیت توصیه نمی‌شود چون عمر پلاکت تزریقی کوتاه است و معمولاً بی‌اثر باقی می‌ماند.'),
+    o('اسپلنکتومی در فاز حاد',false,'اسپلنکتومی در فاز حاد نه‌تنها ضرورتی ندارد بلکه خطر عفونت و عوارض جراحی را بالا می‌برد.'),
+    o('شروع فوری شیمی‌درمانی',false,'بدون شواهد بدخیمی، شیمی‌درمانی کاملاً بی‌مورد و خطرناک است.'),
+    o('تجویز آهن خوراکی',false,'هموگلوبین و MCV طبیعی هستند و کمبود آهن مطرح نیست.')
+  ]}
+},
+
+/* ---------- CASE 5 ---------- */
+{
+  id:5, emoji:'🧩', title:'کودک ۳ ساله با تورم و درد زانو پس از زمین‌خوردن',
+  history:{
+    text:'پسر ۳ ساله که ۲ روز پس از زمین‌خوردن در حیاط، دچار تورم و درد شدید زانوی راست و عدم توانایی راه رفتن شده است. کبودی وسیعی در ران همان سمت دیده می‌شود. در نوزادی سابقه خونریزی طولانی پس از ختنه داشته و کبودی‌های مکرر در بدنش وجود داشته است. برادر مادرِ مادر نیز سابقه خونریزی مشابه دارد. تب ندارد.',
+    vitals:[{l:'ضربان قلب',v:'۱۱۵/دقیقه'},{l:'تنفس',v:'۲۶/دقیقه'},{l:'دما',v:'۳۷.۰°C'},{l:'فشار خون',v:'۹۸/۶۰ mmHg'},{l:'SpO₂',v:'۹۸٪'},{l:'وزن',v:'۱۴ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('معاینه زانو از نظر تورم، گرمی، دامنه حرکت و افیوژن',true,'ارزیابی دقیق مفصل درگیر به تشخیص خونریزی داخل مفصلی و شدت آن کمک می‌کند.'),
+    o('بررسی کامل پوست از نظر هماتوم و اکیموز',true,'الگوی و وسعت هماتوم‌ها به تخمین شدت اختلال انعقادی و میزان خون‌ازدست‌رفته کمک می‌کند.'),
+    o('بررسی علائم خونریزی مخاطی (خونریزی لثه، اپیستاکسی)',true,'خونریزی مخاطی نشانه درگیری مسیرهای دیگر انعقادی است و باید مستند شود.'),
+    o('ارزیابی وضعیت همودینامیک و علائم حیاتی',true,'در خونریزی‌های بزرگ، پایش همودینامیک برای تشخیص شوک هیپوولمیک ضروری است.'),
+    o('بررسی سایر مفاصل (مچ، آرنج، شانه)',true,'درگیری چند مفصلی می‌تواند شدت اختلال انعقادی را نشان دهد و باید ارزیابی شود.'),
+    o('معاینه شکم برای بررسی خونریزی داخلی و هماتوم رتروپریتوئن',true,'خونریزی داخلی می‌تواند بدون علامت واضح رخ دهد و باید در معاینه جست‌وجو شود.'),
+    o('معاینه دقیق گوش و حلق و بینی با اوتوسکوپی',false,'در غیاب علائم عفونت گوش یا شکایت مربوطه، این معاینه در این مرحله اولویت ندارد.'),
+    o('معاینه رکتال',false,'در غیاب خونریزی گوارشی آشکار، معاینه رکتال تحمیل‌کننده و غیرضروری است.'),
+    o('معاینه تیروئید',false,'معاینه تیروئید ارتباطی با شکایت اصلی این کودک ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'کودک به‌دلیل درد مفصل قادر به راه رفتن نیست و آزمون تعادل قابل انجام و مرتبط نیست.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها و بررسی‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با شمارش افتراقی و شمارش پلاکت',true,'ارزیابی شدت کم‌خونی و رد اختلال پلاکتی، اولین گام در ارزیابی خونریزی است.'),
+    o('PT و INR',true,'این آزمایش مسیر خارجی انعقاد را ارزیابی می‌کند و برای افتراق اختلالات انعقادی ضروری است.'),
+    o('PTT',true,'طولانی شدن PTT با PT طبیعی، سرنخ کلاسیک اختلال در مسیر داخلی انعقاد است.'),
+    o('فیبرینوژن',true,'سطح فیبرینوژن برای رد مصرف و اختلالات همراه ضروری است.'),
+    o('سطح فعالیت فاکتورهای VIII و IX',true,'اندازه‌گیری مستقیم فاکتورها برای تشخیص نوع و شدت کمبود، تعیین‌کننده است.'),
+    o('گروه خونی و کراس‌مچ',true,'در خونریزی مفصلی و هماتوم وسیع، آماده‌سازی خون و محصولات ضروری است.'),
+    o('سونوگرافی مفصل برای بررسی افیوژن',true,'سونوگرافی می‌تواند وجود خون در مفصل را تأیید کند و در پیگیری مفید باشد.'),
+    o('تست کومبس مستقیم',false,'در غیاب شواهد همولیز، این تست در ارزیابی خونریزی جایگاهی ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در ارزیابی اختلالات انعقادی کاربرد ندارد.'),
+    o('کشت خون',false,'در کودکی که تب ندارد، کشت خون در این مرحله ضرورتی ندارد.'),
+    o('بیوپسی مغز استخوان',false,'در غیاب شواهد بدخیمی یا نارسایی مغز استخوان، این اقدام اندیکاسیون ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۹.۸',u:'g/dL',s:'low',p:62},
+    {l:'پلاکت',v:'۳۲۰',u:'×۱۰³/µL',s:'norm',p:75},
+    {l:'WBC',v:'۹.۰',u:'×۱۰³/µL',s:'norm',p:56},
+    {l:'PT',v:'۱۱.۵',u:'ثانیه',s:'norm',p:48},
+    {l:'INR',v:'۱.۰',u:'',s:'norm',p:45},
+    {l:'PTT',v:'۶۸',u:'ثانیه',s:'high',p:90},
+    {l:'فیبرینوژن',v:'۳۲۰',u:'mg/dL',s:'norm',p:64},
+    {l:'فاکتور VIII',v:'۳',u:'٪ فعالیت',s:'low',p:6},
+    {l:'فاکتور IX',v:'۹۲',u:'٪ فعالیت',s:'norm',p:80},
+    {l:'سونوگرافی زانو',v:'افیوژن مفصل زانو راست با الگوی هموراژیک',s:'high',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('هموفیلی A',true,'همارتروز خودبه‌خودی یا پس از تروماي خفیف همراه با PTT طولانی و PT طبیعی، این گزینه را در صدر قرار می‌دهد.'),
+    o('هموفیلی B',true,'تصویر بالینی مشابهی ایجاد می‌کند و تا اندازه‌گیری فاکتورها نمی‌توان آن را رد کرد.'),
+    o('بیماری فون ویلبراند',true,'در این بیماری نیز اختلال انعقادی با PTT طولانی ممکن است دیده شود و باید در افتراقی باشد.'),
+    o('نقص فاکتور XIII',false,'در نقص فاکتور XIII، PT و PTT معمولاً طبیعی است و خونریزی از بند ناف شاخص است؛ اینجا PTT به‌شدت طولانی است.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'شمارش پلاکت طبیعی است و الگوی خونریزی با این گزینه همخوان نیست.'),
+    o('بیماری کبدی',false,'PT طبیعی و عملکرد کبدی بدون اختلال است؛ در بیماری کبدی معمولاً PT طولانی می‌شود.'),
+    o('انعقاد داخل‌عروقی منتشر',false,'پلاکت و فیبرینوژن طبیعی هستند و PT طبیعی است؛ DIC مطرح نیست.'),
+    o('کمبود ویتامین K',false,'در کمبود ویتامین K انتظار طولانی شدن PT به‌عنوان یافته اولیه داریم؛ اینجا PT طبیعی است.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('هموفیلی A (کمبود فاکتور VIII)',true,'همارتروز پس از تروماي خفیف، PTT طولانی با PT طبیعی و فعالیت فاکتور VIII برابر ۳٪، سازگارترین تصویر با این گزینه است.'),
+    o('هموفیلی B',false,'فعالیت فاکتور IX در این کودک طبیعی است و این گزینه را رد می‌کند.'),
+    o('بیماری فون ویلبراند',false,'در بیماری فون ویلبراند معمولاً خونریزی مخاطی غالب است و فعالیت فاکتور VIII و vWF هر دو کاهش می‌یابد؛ اینجا فاکتور VIII به‌شدت پایین و الگوی خونریزی مفصلی است.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'شمارش پلاکت طبیعی و PTT طولانی با این گزینه ناسازگار است.'),
+    o('انعقاد داخل‌عروقی منتشر',false,'انعقاد پایه و فیبرینوژن طبیعی، DIC را رد می‌کند.'),
+    o('کمبود ویتامین K',false,'PT طبیعی است و این گزینه را رد می‌کند.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('جایگزینی فاکتور VIII کنسانتره برای رسیدن به سطح هدف',true,'درمان جایگزینی، پایه کنترل خونریزی و پیشگیری از عوارض مفصلی است.'),
+    o('کنترل درد با استامینوفن و پرهیز از آسپرین و NSAID',true,'داروهای ضدپلاکت خطر خونریزی را افزایش می‌دهند و باید از آن‌ها اجتناب شود.'),
+    o('استراحت، بی‌حرکتی موقت و کمپرس سرد مفصل',true,'این اقدامات به کاهش خونریزی و درد کمک می‌کنند و بخشی از درمان حمایتی هستند.'),
+    o('دسموپرسین در موارد منتخب',true,'در انواع خفیف این اختلال، دسموپرسین می‌تواند سطح فاکتور را به‌طور موقت افزایش دهد.'),
+    o('فیزیوتراپی و توان‌بخشی پس از کنترل خونریزی',true,'توان‌بخشی زودهنگام پس از کنترل خونریزی از محدودیت حرکتی و آتروفی عضلانی پیشگیری می‌کند.'),
+    o('پروفیلاکسی طول‌مدت با کنسانتره فاکتور در موارد شدید',true,'پروفیلاکسی منظم خطر خونریزی خودبه‌خودی و آسیب مفصلی را به‌طور معناداری کاهش می‌دهد.'),
+    o('آموزش خانواده و پرهیز از فعالیت‌های پرخطر و واکسیناسیون با احتیاط',true,'آموزش خانواده و پیشگیری از تروما، ستون مدیریت بلندمدت این اختلال است.'),
+    o('تزریق پلاکت',false,'شمارش پلاکت طبیعی است و تزریق پلاکت در اختلال انعقادی کمکی نمی‌کند.'),
+    o('شروع کورتیکواستروئید سیستمیک',false,'کورتیکواستروئید در این اختلال جایگاهی ندارد و می‌تواند عوارض ایجاد کند.'),
+    o('اسپلنکتومی',false,'اسپلنکتومی در این اختلال هیچ اندیکاسیونی ندارد.'),
+    o('آهن وریدی فوری',false,'کم‌خونی خفیف ناشی از خونریزی است و با کنترل خونریزی و در صورت لزوم تزریق خون مدیریت می‌شود.')
+  ]}
+},
+
+/* ---------- CASE 6 ---------- */
+{
+  id:6, emoji:'🎗️', title:'کودک ۵ ساله با تب طولانی، درد استخوان و رنگ‌پریدگی',
+  history:{
+    text:'پسر ۵ ساله با تب متناوب از ۳ هفته پیش، بی‌اشتهایی و کاهش وزن حدود ۲ کیلوگرم، رنگ‌پریدگی و کبودی‌های پراکنده. درد استخوان‌ها به‌ویژه در اندام تحتانی که شب‌ها بیشتر می‌شود و کودک را از خواب بیدار می‌کند. لنفادنوپاتی گردنی دارد. سابقه عفونت‌های مکرر در ماه‌های اخیر.',
+    vitals:[{l:'ضربان قلب',v:'۱۲۶/دقیقه'},{l:'تنفس',v:'۳۰/دقیقه'},{l:'دما',v:'۳۸.۳°C'},{l:'فشار خون',v:'۹۵/۶۰ mmHg'},{l:'SpO₂',v:'۹۶٪'},{l:'وزن',v:'۱۶ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('بررسی کامل غدد لنفاوی (گردنی، زیربغلی، اینگوینال)',true,'ارزیابی تمام نواحی لنفاوی برای تعیین وسعت درگیری و شدت بیماری ضروری است.'),
+    o('لمس کبد و طحال',true,'بزرگی کبد و طحال یکی از یافته‌های مهم در ارزیابی این تصویر بالینی است.'),
+    o('بررسی پوست از نظر پتشی و پورپورا',true,'شناسایی ضایعات خونریزی‌دهنده به ارزیابی درگیری رده پلاکتی کمک می‌کند.'),
+    o('بررسی رنگ ملتحمه و مخاط دهان',true,'ارزیابی شدت کم‌خونی از طریق معاینه غشاهای مخاطی باید انجام شود.'),
+    o('بررسی تندرنس استخوان‌ها و معاینه ناحیه جنیکوواستئال',true,'درد استخوانی و تندرنس استرنوم از یافته‌های شایع درگیری مغز استخوان است.'),
+    o('معاینه دهان از نظر خونریزی لثه و هایپرتروفی لثه',true,'خونریزی لثه و هایپرتروفی لثه می‌تواند نشانه درگیری سیستمیک باشد و باید ثبت شود.'),
+    o('معاینه بیضه‌ها',true,'ارزیابی بیضه‌ها بخشی از معاینه کامل در این گروه سنی است و درگیری بیضه باید رد شود.'),
+    o('معاینه رکتال',false,'در غیاب شکایت گوارشی یا خونریزی آشکار، معاینه رکتال ضرورتی ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'آزمون‌های تعادل در این شرح حال ارتباطی با شکایت اصلی ندارد.'),
+    o('اوتوسکوپی',false,'معاینه گوش در غیاب علائم عفونت گوش در این مرحله اولویت ندارد.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در کودک بی‌قرار و بدون اندیکاسیون، ارزش بالینی ندارد.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها و بررسی‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با شمارش افتراقی و اسمیر خون محیطی',true,'ارزیابی شمارش سلولی و جست‌وجوی سلول‌های نابالغ، پایه‌ای‌ترین گام است.'),
+    o('شمارش رتیکولوسیت',true,'ارزیابی پاسخ مغز استخوان به کم‌خونی و افتراق علل آن ضروری است.'),
+    o('LDH، اسید اوریک و پانل متابولیک (K، Ca، PO₄، Cr، BUN)',true,'این آزمایش‌ها برای ارزیابی بار سلولی بالا و خطر سندرم لیز تومور ضروری‌اند.'),
+    o('PT، PTT و فیبرینوژن',true,'بررسی انعقاد برای شناسایی اختلالات همراه و آماده‌سازی درمانی لازم است.'),
+    o('آسپیراسیون و بیوپسی مغز استخوان با ایمونوفنوتایپینگ و سیتوژنتیک',true,'این بررسی برای تأیید تشخیص و طبقه‌بندی خطر تعیین‌کننده است.'),
+    o('مایع مغزی-نخاعی با بررسی سیتولوژی',true,'ارزیابی درگیری سیستم عصبی مرکزی بخشی از طبقه‌بندی خطر و برنامه درمانی است.'),
+    o('رادیوگرافی قفسه سینه',true,'بررسی توده مدیاستن و درگیری ریوی در ارزیابی اولیه ضروری است.'),
+    o('سرولوژی پایه HBV، HCV، HIV، CMV و EBV',true,'پیش از شروع درمان‌های سرکوبگر ایمنی، غربالگری عفونی پایه لازم است.'),
+    o('الکتروفورز هموگلوبین',false,'در ارزیابی این تصویر بالینی، الکتروفورز هموگلوبین کمکی نمی‌کند.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در ارزیابی این کودک جایگاهی ندارد.'),
+    o('تست کومبس مستقیم',false,'در غیاب شواهد همولیز خودایمن، این تست اولویت ندارد.'),
+    o('بیوپسی کبد',false,'در غیاب درگیری کبدی مشخص، بیوپسی کبد اندیکاسیون ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۶.۴',u:'g/dL',s:'low',p:44},
+    {l:'WBC',v:'۳.۲',u:'×۱۰³/µL',s:'low',p:22},
+    {l:'ANC',v:'۰.۶',u:'×۱۰³/µL',s:'low',p:10},
+    {l:'پلاکت',v:'۴۲',u:'×۱۰³/µL',s:'low',p:14},
+    {l:'بلاست در اسمیر',v:'۲۸',u:'٪',s:'high',p:60},
+    {l:'رتیکولوسیت',v:'۰.۴',u:'٪',s:'low',p:10},
+    {l:'LDH',v:'۱۴۵۰',u:'U/L',s:'high',p:95},
+    {l:'اسید اوریک',v:'۹.۲',u:'mg/dL',s:'high',p:88},
+    {l:'پتاسیم',v:'۵.۴',u:'mEq/L',s:'high',p:76},
+    {l:'کلسیم',v:'۸.۱',u:'mg/dL',s:'low',p:32},
+    {l:'فسفر',v:'۴.۸',u:'mg/dL',s:'high',p:72},
+    {l:'مغز استخوان',v:'۸۵٪ بلاست با منشأ لنفوئیدی',s:'high',p:100,wide:true},
+    {l:'مایع مغزی-نخاعی',v:'بدون بلاست',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('لوسمی حاد لنفوبلاستیک',true,'پان‌سایتوپنی همراه با بلاست در اسمیر، لنفادنوپاتی، درد استخوانی و LDH بالا، این گزینه را در صدر قرار می‌دهد.'),
+    o('لوسمی حاد میلوئید',true,'این بدخیمی نیز می‌تواند با پان‌سایتوپنی و بلاست تظاهر کند و تا بررسی مغز استخوان قابل افتراق نیست.'),
+    o('کم‌خونی آپلاستیک',true,'آپلازی نیز پان‌سایتوپنی می‌دهد؛ اما در آن اسمیر بدون بلاست و مغز استخوان هیپوسلولار است.'),
+    o('عفونت شدید با سرکوب مغز استخوان',true,'عفونت‌های شدید می‌توانند سرکوب مغز استخوان ایجاد کنند و باید در افتراقی لحاظ شوند.'),
+    o('لنفوم منتشر',true,'درگیری منتشر لنفاوی می‌تواند با این تصویر بالینی هم‌پوشانی داشته باشد و باید مدنظر باشد.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'در این وضعیت تنها رده پلاکتی درگیر است و بلاست یا کم‌خونی شدید دیده نمی‌شود.'),
+    o('کم‌خونی فقر آهن',false,'فقر آهن با پان‌سایتوپنی و وجود بلاست در اسمیر سازگار نیست.'),
+    o('آرتریت ایدیوپاتیک جوانان',false,'درد استخوانی شبانه و پان‌سایتوپنی، این گزینه را نامحتمل می‌کند.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('لوسمی حاد لنفوبلاستیک (ALL)',true,'پان‌سایتوپنی، حضور بلاست لنفوئیدی در اسمیر و مغز استخوان، لنفادنوپاتی و LDH بالا، سازگارترین تصویر با این گزینه است.'),
+    o('لوسمی حاد میلوئید',false,'افتراق قطعی این دو نیازمند ایمونوفنوتایپینگ است، اما تصویر بالینی و یافته‌های مغز استخوان با این گزینه همخوانی کمتری دارد.'),
+    o('کم‌خونی آپلاستیک',false,'مغز استخوان پرسلولار با ۸۵٪ بلاست است؛ در آپلازی انتظار مغز استخوان هیپوسلولار داریم.'),
+    o('لنفوم هوچکین',false,'تب و تعریق شبانه و لنفادنوپاتی در این بیماری دیده می‌شود، اما درگیری مغز استخوان با این شدت و پان‌سایتوپنی در ابتدای بیماری شایع نیست.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'کم‌خونی شدید، نوتروپنی و بلاست در اسمیر با این گزینه ناسازگار است.'),
+    o('آرتریت ایدیوپاتیک جوانان',false,'درد استخوانی شبانه همراه با پان‌سایتوپنی، این گزینه را رد می‌کند.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('ارجاع فوری به مرکز فوق‌تخصصی خون و سرطان کودکان',true,'مدیریت این وضعیت نیازمند تیم تخصصی و امکانات پیشرفته است و تأخیر در ارجاع می‌تواند خطرناک باشد.'),
+    o('هیدراسیون و کنترل اسید اوریک پیش از شروع شیمی‌درمانی',true,'با بار سلولی بالا، پیشگیری از سندرم لیز تومور با مایعات و مهارکننده‌های اسید اوریک ضروری است.'),
+    o('تصحیح الکترولیت‌ها و پایش دقیق سندرم لیز تومور',true,'پتاسیم بالا، فسفر بالا و کلسیم پایین نیازمند پایش و اصلاح فعال است.'),
+    o('تزریق محصولات خونی با اشعه در صورت نیاز',true,'در پان‌سایتوپنی علامت‌دار، محصولات خونی اشعه‌دیده برای کاهش خطر واکنش پیوندی استفاده می‌شود.'),
+    o('پیشگیری و درمان عفونت و تب نوتروپنیک',true,'در نوتروپنی شدید، تب یک اورژانس است و آنتی‌بیوتیک وسیع‌الطیف تجربی باید سریع شروع شود.'),
+    o('شیمی‌درمانی القایی طبق پروتکل',true,'درمان اصلی این وضعیت شیمی‌درمانی چنددارویی است که بر پایه طبقه‌بندی خطر تنظیم می‌شود.'),
+    o('تکمیل بررسی مغز استخوان و مایع مغزی-نخاعی برای طبقه‌بندی خطر',true,'طبقه‌بندی دقیق خطر، پایه انتخاب پروتکل درمانی و تعیین پیش‌آگهی است.'),
+    o('تجویز فوری کورتیکواستروئید پیش از بررسی مغز استخوان',false,'کورتیکواستروئید پیش از نمونه‌گیری مغز استخوان می‌تواند یافته‌های تشخیصی را مخدوش کند.'),
+    o('اسپلنکتومی',false,'اسپلنکتومی در این وضعیت هیچ جایگاهی ندارد.'),
+    o('شروع آهن خوراکی',false,'کم‌خونی ناشی از تهاجم مغز استخوان است و آهن نه‌تنها بی‌فایده بلکه می‌تواند مضر باشد.'),
+    o('پیوند مغز استخوان به‌عنوان درمان اولیه همه بیماران',false,'پیوند در گروه‌های پرخطر و بر اساس پروتکل بررسی می‌شود و درمان اولیه همه بیماران نیست.')
+  ]}
+},
+
+/* ---------- CASE 7 ---------- */
+{
+  id:7, emoji:'🔬', title:'کودک ۱۰ ساله با توده گردنی و تعریق شبانه',
+  history:{
+    text:'پسر ۱۰ ساله با توده بدون درد در گردن چپ از حدود ۲ ماه پیش که به‌تدریج بزرگ شده است. تب خفیف متناوب، تعریق شبانه، کاهش وزن حدود ۳ کیلوگرم و خارش پوستی دارد. بدون درد شکم و بدون علائم تنفسی. سابقه تماس با حیوانات ندارد.',
+    vitals:[{l:'ضربان قلب',v:'۹۲/دقیقه'},{l:'تنفس',v:'۲۰/دقیقه'},{l:'دما',v:'۳۷.۸°C'},{l:'فشار خون',v:'۱۱۰/۷۰ mmHg'},{l:'SpO₂',v:'۹۸٪'},{l:'وزن',v:'۲۸ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('بررسی کامل غدد لنفاوی در تمام نواحی',true,'ارزیابی وسعت درگیری لنفاوی برای تعیین مرحله و تصمیم‌گیری تشخیصی ضروری است.'),
+    o('لمس کبد و طحال',true,'بزرگی کبد و طحال می‌تواند نشانه درگیری سیستمیک باشد و باید بررسی شود.'),
+    o('معاینه حلق و دهان',true,'بررسی حلق برای شناسایی کانون عفونی یا درگیری مخاطی ضروری است.'),
+    o('بررسی پوست از نظر ضایعات و خارش',true,'خارش و ضایعات پوستی از یافته‌های همراه مهم هستند و باید ثبت شوند.'),
+    o('ارزیابی علائم حیاتی و مستندسازی تب',true,'مستندسازی دقیق تب و تعریق شبانه به تعیین شدت بیماری کمک می‌کند.'),
+    o('ارزیابی قوام، تحرک و تندرنس توده گردنی',true,'مشخصات توده (سخت، متحرک، بدون درد) در جهت‌گیری تشخیصی اهمیت دارد.'),
+    o('معاینه رکتال',false,'در غیاب شکایت گوارشی، معاینه رکتال ضرورتی ندارد.'),
+    o('اوتوسکوپی',false,'معاینه گوش در غیاب علائم عفونت گوش اولویت ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'آزمون‌های تعادل ارتباطی با شکایت اصلی ندارد.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در کودکی با وضعیت پایدار و بدون اندیکاسیون، ارزشی ندارد.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها و بررسی‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با شمارش افتراقی و ESR و CRP',true,'ارزیابی شمارش سلولی و شاخص‌های التهاب برای تشخیص و پایش بیماری ضروری است.'),
+    o('LDH',true,'افزایش LDH می‌تواند نشانه بار بالای سلولی و فعالیت بیماری باشد.'),
+    o('بیوپسی کامل (excisional) غده لنفاوی با ایمونوهیستوشیمی',true,'بیوپسی کامل غده، استاندارد تشخیصی برای ارزیابی معماری بافتی و ایمونوفنوتایپ است.'),
+    o('رادیوگرافی قفسه سینه',true,'ارزیابی درگیری مدیاستن و ریه بخشی از بررسی اولیه است.'),
+    o('CT یا MRI گردن، قفسه سینه و شکم',true,'تصویربرداری مقطعی برای تعیین وسعت درگیری و مرحله‌بندی ضروری است.'),
+    o('PET-CT برای مرحله‌بندی',true,'این روش برای ارزیابی دقیق وسعت بیماری و پاسخ به درمان کاربرد دارد.'),
+    o('سرولوژی EBV، CMV و HIV',true,'افتراق لنفادنوپاتی عفونی از بدخیمی و ارزیابی عفونت‌های همراه ضروری است.'),
+    o('سونوگرافی شکم',true,'ارزیابی درگیری طحال، کبد و غدد لنفاوی شکمی بخشی از مرحله‌بندی است.'),
+    o('آسپیراسیون با سوزن ظریف (FNA) به‌عنوان تنها روش تشخیصی',false,'FNA برای تشخیص این نوع بدخیمی کافی نیست و بیوپسی کامل غده استاندارد است.'),
+    o('کشت خون',false,'در غیاب علائم سپسیس، کشت خون در این مرحله ضرورتی ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در این ارزیابی کاربرد ندارد.'),
+    o('الکتروفورز هموگلوبین',false,'الکتروفورز هموگلوبین ارتباطی با این تصویر بالینی ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۱۱.۲',u:'g/dL',s:'low',p:66},
+    {l:'WBC',v:'۹.۵',u:'×۱۰³/µL',s:'norm',p:58},
+    {l:'پلاکت',v:'۳۸۰',u:'×۱۰³/µL',s:'norm',p:78},
+    {l:'ESR',v:'۷۸',u:'mm/h',s:'high',p:92},
+    {l:'CRP',v:'۴۲',u:'mg/L',s:'high',p:80},
+    {l:'LDH',v:'۴۸۰',u:'U/L',s:'high',p:72},
+    {l:'EBV VCA IgG',v:'مثبت',u:'',s:'norm',p:60},
+    {l:'سونوگرافی گردن',v:'متعدد غدد لنفاوی بزرگ‌شده در زنجیره گردنی چپ',s:'high',p:100,wide:true},
+    {l:'رادیوگرافی قفسه سینه',v:'گسترش مدیاستن فوقانی با تصویر توده',s:'high',p:100,wide:true},
+    {l:'بیوپسی غده لنفاوی',v:'سلول‌های Reed-Sternberg با CD15 و CD30 مثبت',s:'high',p:100,wide:true},
+    {l:'FNA',v:'نمونه ناکافی و غیرتشخیصی',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('لنفوم هوچکین',true,'لنفادنوپاتی مزمن بدون درد، تب و تعریق شبانه و کاهش وزن همراه با توده مدیاستن، این گزینه را در صدر قرار می‌دهد.'),
+    o('لنفوم غیرهوچکین',true,'این بدخیمی نیز می‌تواند با لنفادنوپاتی و علائم سیستمیک تظاهر کند و باید در افتراقی باشد.'),
+    o('لنفادنیت عفونی (EBV، CMV، سل)',true,'عفونت‌ها شایع‌ترین علت لنفادنوپاتی در کودکان هستند و باید فعالانه بررسی شوند.'),
+    o('لوسمی حاد',true,'بدخیمی‌های خون نیز می‌توانند با لنفادنوپاتی و علائم سیستمیک تظاهر کنند و تا بررسی مغز استخوان قابل رد نیستند.'),
+    o('متاستاز تومور جامد',true,'متاستاز به غدد لنفاوی گردنی باید در افتراقی لحاظ شود.'),
+    o('لنفادنوپاتی واکنشی ساده',false,'تداوم بیش از ۲ ماه، بزرگی پیش‌رونده و علائم سیستمیک (تب، تعریق شبانه، کاهش وزن) با واکنش ساده سازگار نیست.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'شمارش پلاکت طبیعی است و لنفادنوپاتی در این بیماری شاخص نیست.'),
+    o('کم‌خونی فقر آهن',false,'کم‌خونی خفیف در اینجا ثانویه است و فقر آهن توضیح‌دهنده توده گردنی و علائم سیستمیک نیست.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('لنفوم هوچکین',true,'لنفادنوپاتی مزمن پیش‌رونده، علائم B (تب، تعریق شبانه، کاهش وزن)، توده مدیاستن و وجود سلول‌های Reed-Sternberg با ایمونوفنوتایپ خاص، سازگارترین تصویر با این گزینه است.'),
+    o('لنفوم غیرهوچکین',false,'در بیوپسی، سلول‌های Reed-Sternberg با الگوی ایمونوفنوتایپ خاص دیده شده که با این گزینه همخوانی ندارد.'),
+    o('لنفادنیت سل',false,'تصویر بافتی و ایمونوهیستوشیمی با سل سازگار نیست و FNA نیز غیرتشخیصی بود.'),
+    o('مونونوکلئوز عفونی',false,'سیر بالینی طولانی، بزرگی پیش‌رونده و بیوپسی بافتی، این گزینه را رد می‌کند.'),
+    o('لوسمی حاد لنفوبلاستیک',false,'شمارش افتراقی طبیعی و نبود بلاست در اسمیر، این گزینه را نامحتمل می‌کند.'),
+    o('لنفادنوپاتی واکنشی',false,'تداوم بیش از ۲ ماه همراه با علائم سیستمیک و یافته‌های بیوپسی، این گزینه را رد می‌کند.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('ارجاع به مرکز انکولوژی کودکان',true,'مدیریت این وضعیت نیازمند تیم تخصصی و امکانات درمانی مناسب است.'),
+    o('شیمی‌درمانی چنددارویی طبق پروتکل و بر پایه مرحله‌بندی',true,'درمان اصلی این بدخیمی شیمی‌درمانی است و بر اساس مرحله و گروه خطر تنظیم می‌شود.'),
+    o('رادیوتراپی در موارد منتخب',true,'رادیوتراپی در برخی موارد و بر اساس پروتکل درمانی کاربرد دارد.'),
+    o('کنترل تب و حمایت تغذیه‌ای',true,'حمایت تغذیه‌ای و کنترل علائم به تحمل بهتر درمان کمک می‌کند.'),
+    o('پایش عوارض درمانی (قلبی، ریوی، باروری)',true,'پایش بلندمدت عوارض قلبی و ریوی و مشاوره باروری پیش از درمان ضروری است.'),
+    o('واکسیناسیون و پروفیلاکسی عفونی مناسب',true,'پیشگیری از عفونت در بیمار تحت شیمی‌درمانی اهمیت زیادی دارد.'),
+    o('برداشت جراحی کامل توده مدیاستن به‌عنوان درمان اولیه',false,'جراحی این توده به‌عنوان درمان اولیه خطرناک است و نقش تشخیصی بر آن مقدم است.'),
+    o('شروع فوری استروئید به‌عنوان تنها درمان',false,'استروئید تنها، درمان کافی نیست و می‌تواند تشخیص بافتی را مخدوش کند.'),
+    o('اسپلنکتومی',false,'اسپلنکتومی در این وضعیت جایگاهی ندارد.'),
+    o('آنتی‌بیوتیک طولانی‌مدت بدون تأیید عفونت',false,'آنتی‌بیوتیک طولانی‌مدت بدون شواهد عفونت نه‌تنها بی‌فایده است بلکه خطر مقاومت ایجاد می‌کند.')
+  ]}
+},
+
+/* ---------- CASE 8 ---------- */
+{
+  id:8, emoji:'🫧', title:'کودک ۳ ساله با توده شکمی بدون علامت',
+  history:{
+    text:'دختر ۳ ساله که مادرش هنگام حمام متوجه توده‌ای در سمت راست شکم او شده است. کودک درد ندارد، تب ندارد و اشتهایش خوب است. ادرار طبیعی و بدون هماچوری آشکار است. رشد و وزن‌گیری مناسب بوده و افزایش تدریجی دور شکم ذکر می‌شود.',
+    vitals:[{l:'ضربان قلب',v:'۱۰۸/دقیقه'},{l:'تنفس',v:'۲۴/دقیقه'},{l:'دما',v:'۳۶.۸°C'},{l:'فشار خون',v:'۱۱۵/۷۵ mmHg'},{l:'SpO₂',v:'۹۹٪'},{l:'وزن',v:'۱۴.۵ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('لمس دقیق شکم (اندازه، محل، قوام، تحرک و عبور از خط وسط)',true,'مشخصات توده، محل و رفتار آن در لمس، جهت‌گیری افتراقی مهمی به دست می‌دهد.'),
+    o('اندازه‌گیری فشار خون در چند نوبت',true,'فشار خون بالا در این تصویر بالینی می‌تواند نشانه درگیری کلیوی یا عروقی باشد و باید ثبت شود.'),
+    o('ارزیابی علائم حیاتی',true,'ثبات همودینامیک و ارزیابی عمومی در هر کودک با توده شکمی ضروری است.'),
+    o('بررسی پوست و ارزیابی وجود هماچوری',true,'هماچوری میکروسکوپی می‌تواند نشانه درگیری کلیه باشد و باید بررسی شود.'),
+    o('معاینه ناحیه تناسلی و بررسی بیضه‌ها',true,'رد تورم و درگیری ناحیه تناسلی بخشی از معاینه کامل در این گروه سنی است.'),
+    o('معاینه ریه و لمس کبد',true,'ارزیابی درگیری کبدی و ریوی برای تعیین وسعت بیماری لازم است.'),
+    o('معاینه رکتال',false,'در غیاب شکایت گوارشی یا خونریزی، معاینه رکتال ضرورتی ندارد.'),
+    o('اوتوسکوپی',false,'معاینه گوش ارتباطی با این شکایت ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'آزمون‌های تعادل در این شرح حال بی‌ارتباط است.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در این کودک بدون اندیکاسیون و غیرقابل اعتماد است.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها و بررسی‌ها را درخواست می‌کنید؟',options:[
+    o('سونوگرافی شکم و کلیه‌ها با داپلر',true,'سونوگرافی اولین و مهم‌ترین بررسی تصویربرداری برای تعیین منشأ توده و وضعیت عروق است.'),
+    o('CT شکم و قفسه سینه با کنتراست',true,'تصویربرداری مقطعی برای تعیین وسعت، درگیری عروق و مرحله‌بندی ضروری است.'),
+    o('CBC، پانل متابولیک و تست‌های عملکرد کبد',true,'ارزیابی پایه وضعیت عمومی و عملکرد اندام‌ها پیش از برنامه درمانی لازم است.'),
+    o('بررسی عملکرد کلیه (BUN و کراتینین)',true,'ارزیابی عملکرد کلیه در کودکی با توده کلیوی و پیش از درمان اهمیت حیاتی دارد.'),
+    o('آنالیز و کشت ادرار',true,'بررسی هماچوری و رد عفونت ادراری بخشی از ارزیابی اولیه است.'),
+    o('کاتکولامین‌های ادرار (VMA و HVA)',true,'این آزمایش برای افتراق توده‌های کلیوی و فوق‌کلیوی از یکدیگر ارزشمند است.'),
+    o('رادیوگرافی قفسه سینه',true,'ارزیابی درگیری ریوی و متاستاز بخشی از مرحله‌بندی است.'),
+    o('اکوکاردیوگرافی پیش از شیمی‌درمانی',true,'ارزیابی عملکرد قلبی پایه پیش از شروع درمان‌های کاردیوتوکسیک ضروری است.'),
+    o('بررسی انعقاد (PT/PTT) و گروه خون',true,'ارزیابی پایه انعقاد و آماده‌سازی خون برای برنامه جراحی لازم است.'),
+    o('بیوپسی با سوزن از توده پیش از برنامه‌ریزی جراحی',false,'بیوپسی از توده کلیوی مشکوک پیش از برنامه‌ریزی جراحی توصیه نمی‌شود؛ خطر پارگی کپسول و انتشار تومور را افزایش می‌دهد.'),
+    o('آسپیراسیون مغز استخوان به‌صورت روتین',false,'در تومور کلیوی بدون شواهد درگیری، آسپیراسیون مغز استخوان بخش روتین ارزیابی اولیه نیست.'),
+    o('الکتروفورز هموگلوبین',false,'این آزمایش ارتباطی با ارزیابی توده شکمی ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در این ارزیابی جایگاهی ندارد.'),
+    o('کشت خون',false,'در کودکی که تب ندارد و علائم سپسیس ندارد، کشت خون ضرورتی ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۱۰.۵',u:'g/dL',s:'low',p:64},
+    {l:'WBC',v:'۸.۰',u:'×۱۰³/µL',s:'norm',p:52},
+    {l:'پلاکت',v:'۳۵۰',u:'×۱۰³/µL',s:'norm',p:74},
+    {l:'کراتینین',v:'۰.۵',u:'mg/dL',s:'norm',p:40},
+    {l:'LDH',v:'۳۸۰',u:'U/L',s:'high',p:68},
+    {l:'آنالیز ادرار',v:'هماچوری میکروسکوپی (۵ تا ۱۰ گلبول قرمز)',s:'high',p:60},
+    {l:'VMA/HVA ادرار',v:'طبیعی',s:'norm',p:30},
+    {l:'سونوگرافی شکم',v:'توده توپر داخل کلیوی ۷×۶ سانتی‌متر در کلیه راست با جابه‌جایی پارانشیم طبیعی',s:'high',p:100,wide:true},
+    {l:'CT شکم',v:'توده ناهمگن کلیه راست، بدون عبور از خط وسط، بدون ترومبوز ورید اجوف تحتانی',s:'high',p:100,wide:true},
+    {l:'رادیوگرافی قفسه سینه',v:'بدون ندول ریوی',s:'norm',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('تومور ویلمز (نفروبلاستوم)',true,'توده توپر داخل کلیوی در کودک ۳ ساله با هماچوری میکروسکوپی و بدون علائم سیستمیک، این گزینه را در صدر قرار می‌دهد.'),
+    o('نوروبلاستوم',true,'این تومور نیز می‌تواند توده شکمی ایجاد کند و باید با کاتکولامین‌های ادرار و تصویربرداری افتراق یابد.'),
+    o('هپاتوبلاستوم',true,'توده کبدی در این گروه سنی باید در افتراقی توده شکمی لحاظ شود.'),
+    o('سارکوم یا تومور رابدوئید کلیه',true,'این تومورها نیز می‌توانند به‌صورت توده کلیوی تظاهر کنند و در افتراقی مهم هستند.'),
+    o('لنفوم شکمی',true,'درگیری لنفاوی شکمی می‌تواند به‌صورت توده شکمی تظاهر کند و باید مدنظر باشد.'),
+    o('سنگ کلیه',false,'سنگ کلیه در سونوگرافی با اکوژنیسیته بالا و سایه آکوستیک مشخص می‌شود؛ اینجا توده توپر دیده شده است.'),
+    o('کیست ساده کلیه',false,'کیست ساده در سونوگرافی آن‌اکوئیک با دیواره نازک است؛ توصیف توده در این کودک توپر و ناهمگن است.'),
+    o('پورپورای ترومبوسیتوپنیک ایمنی',false,'شمارش پلاکت طبیعی است و این بیماری توده شکمی ایجاد نمی‌کند.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('تومور ویلمز (نفروبلاستوم)',true,'توده توپر داخل کلیوی، بدون عبور از خط وسط، همراه با هماچوری میکروسکوپی در کودک ۳ ساله و کاتکولامین طبیعی، سازگارترین تصویر با این گزینه است.'),
+    o('نوروبلاستوم',false,'در نوروبلاستوم معمولاً کاتکولامین‌های ادرار بالا و کلسیفیکاسیون و عبور از خط وسط شایع است؛ این یافته‌ها در این کودک دیده نمی‌شود.'),
+    o('هپاتوبلاستوم',false,'منشأ توده در تصویربرداری کلیه است و کبد درگیر نیست.'),
+    o('لنفوم شکمی',false,'توده در سونوگرافی و CT منشأ کلیوی دارد و لنفادنوپاتی منتشر دیده نمی‌شود.'),
+    o('سارکوم کلیه',false,'این تشخیص نیازمند بررسی بافت‌شناسی است و تصویر بالینی و سن بیمار با تومور ویلمز همخوانی بیشتری دارد.'),
+    o('کیست هیداتید کلیه',false,'تصویر سونوگرافی توپر و ناهمگن است و کیست هیداتید با تصویر کیستیک و سروولوژی مثبت مطرح می‌شود.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('ارجاع فوری به جراحی انکولوژی کودکان',true,'برنامه‌ریزی درمانی در این وضعیت نیازمند تیم تخصصی جراحی و انکولوژی است.'),
+    o('نفرکتومی رادیکال با مرحله‌بندی جراحی',true,'جراحی با مرحله‌بندی دقیق، بخش پایه درمان و راهنمای انتخاب درمان‌های تکمیلی است.'),
+    o('شیمی‌درمانی طبق پروتکل و بر اساس مرحله',true,'شیمی‌درمانی نقش کلیدی در کنترل بیماری و کاهش خطر عود دارد.'),
+    o('رادیوتراپی در مراحل پیشرفته یا موارد منتخب',true,'رادیوتراپی در موارد منتخب و بر اساس مرحله‌بندی کاربرد دارد.'),
+    o('کنترل فشار خون',true,'فشار خون بالا ممکن است ناشی از درگیری عروقی کلیه باشد و نیازمند پایش و درمان است.'),
+    o('پایش و حمایت کلیوی و تغذیه‌ای',true,'حمایت کلیوی و تغذیه‌ای به تحمل بهتر درمان و کاهش عوارض کمک می‌کند.'),
+    o('احتیاط در لمس مکرر شکم و پیشگیری از تروما',true,'توده‌های کلیوی در معرض خطر پارگی هستند و باید از فشار مکرر و تروما پرهیز شود.'),
+    o('بیوپسی از طریق پوست به‌عنوان گام اول',false,'بیوپسی پیش از برنامه‌ریزی جراحی توصیه نمی‌شود و خطر پارگی کپسول و انتشار تومور را افزایش می‌دهد.'),
+    o('شیمی‌درمانی به‌تنهایی و بدون ارزیابی جراحی',false,'ارزیابی جراحی برای تعیین مرحله و برنامه درمانی ضروری است و شیمی‌درمانی تنها کافی نیست.'),
+    o('اسپلنکتومی',false,'اسپلنکتومی در این وضعیت هیچ اندیکاسیونی ندارد.'),
+    o('تجویز آهن خوراکی',false,'کم‌خونی خفیف در اینجا ثانویه است و درمان آهن اولویت ندارد.')
+  ]}
+},
+
+/* ---------- CASE 9 ---------- */
+{
+  id:9, emoji:'👁️', title:'شیرخوار ۱۸ ماهه با لکوسکوریا',
+  history:{
+    text:'شیرخوار ۱۸ ماهه که مادرش متوجه شده در عکس‌های با فلاش، مردمک چشم چپ سفید دیده می‌شود. گاهی نیز انحراف چشم چپ مشاهده می‌شود. بدون درد، بدون قرمزی و بدون ترشح. رشد و تکامل طبیعی است. سابقه خانوادگی بیماری چشمی یا تومور در خانواده ذکر نمی‌شود.',
+    vitals:[{l:'ضربان قلب',v:'۱۱۲/دقیقه'},{l:'تنفس',v:'۲۶/دقیقه'},{l:'دما',v:'۳۶.۷°C'},{l:'فشار خون',v:'۹۰/۶۰ mmHg'},{l:'SpO₂',v:'۹۹٪'},{l:'وزن',v:'۱۱ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('معاینه دقیق چشم شامل بررسی رفلکس قرمز و معاینه فوندوس',true,'ارزیابی رفلکس قرمز و فوندوس، پایه‌ای‌ترین گام در بررسی هر کودک با شکایت بینایی است.'),
+    o('بررسی حرکات چشم و وجود استرابیسم',true,'انحراف چشم می‌تواند نشانه درگیری ماکولا یا کاهش بینایی باشد و باید مستند شود.'),
+    o('بررسی علائم التهاب و قرمزی چشم',true,'رد فرآیندهای التهابی عفونی یا غیرعفونی برای جهت‌گیری تشخیصی ضروری است.'),
+    o('معاینه عمومی برای بررسی توده‌ها و غدد لنفاوی',true,'ارزیابی سیستمیک برای رد درگیری خارج چشمی بخشی از معاینه کامل است.'),
+    o('ارزیابی رفتار بینایی و تعقیب اشیا',true,'ارزیابی عملکرد بینایی در شیرخوار از طریق رفتار بینایی، اطلاعات بالینی ارزشمندی می‌دهد.'),
+    o('معاینه شکم و لمس کبد',true,'ارزیابی کبد و شکم برای رد درگیری متاستاتیک ضروری است.'),
+    o('اوتوسکوپی',false,'معاینه گوش ارتباطی با شکایت اصلی این شیرخوار ندارد.'),
+    o('معاینه رکتال',false,'معاینه رکتال در این شرح حال ضرورتی ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'در شیرخوار ۱۸ ماهه، آزمون‌های تعادل قابل انجام و مرتبط با شکایت نیست.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در این شیرخوار بدون اندیکاسیون و غیرقابل اعتماد است.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها و بررسی‌ها را درخواست می‌کنید؟',options:[
+    o('معاینه زیر بیهوشی با معاینه کامل شبکیه هر دو چشم',true,'معاینه دقیق شبکیه زیر بیهوشی برای تعیین وسعت ضایعه و ارزیابی چشم مقابل ضروری است.'),
+    o('سونوگرافی چشم (B-scan)',true,'این بررسی برای ارزیابی وجود کلسیفیکاسیون داخل چشمی و وسعت ضایعه کاربرد دارد.'),
+    o('MRI مغز و اوربیت',true,'تصویربرداری با MRI برای ارزیابی درگیری خارج چشمی و داخل جمجمه ضروری است.'),
+    o('ارزیابی ژنتیکی و مشاوره ژنتیک (ژن RB1)',true,'بررسی ژنتیکی برای تعیین ریسک ابتلای چشم مقابل و مشاوره خانواده اهمیت دارد.'),
+    o('معاینه دقیق چشم مقابل',true,'درگیری هم‌زمان دو چشم شایع است و باید فعالانه جست‌وجو شود.'),
+    o('بررسی خانواده از نظر ضایعات چشمی یا تومور',true,'سابقه خانوادگی می‌تواند ریسک ابتلای سایر اعضا را روشن کند.'),
+    o('آزمایش‌های پایه (CBC، LFT، KFT) پیش از شیمی‌درمانی',true,'ارزیابی پایه اندام‌ها پیش از شروع درمان‌های سیستمیک لازم است.'),
+    o('بیوپسی از ضایعه داخل چشمی',false,'بیوپسی از ضایعه داخل‌چشمی مشکوک توصیه نمی‌شود؛ خطر انتشار خارج‌چشمی و از دست رفتن چشم را افزایش می‌دهد.'),
+    o('کشت خون',false,'در غیاب علائم عفونت سیستمیک، کشت خون ضرورتی ندارد.'),
+    o('الکتروفورز هموگلوبین',false,'این آزمایش ارتباطی با شکایت چشم ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در این ارزیابی جایگاهی ندارد.')
+  ]},
+  results:{cards:[
+    {l:'معاینه تحت بیهوشی',v:'توده سفید-صورتی در شبکیه چشم چپ با کلسیفیکاسیون',s:'high',p:100,wide:true},
+    {l:'سونوگرافی (B-scan)',v:'توده داخل چشمی با کلسیفیکاسیون',s:'high',p:100,wide:true},
+    {l:'MRI مغز و اوربیت',v:'توده داخل چشمی بدون درگیری خارج‌چشمی؛ بدون ضایعه داخل جمجمه‌ای',s:'norm',p:100,wide:true},
+    {l:'چشم راست',v:'معاینه طبیعی',s:'norm',p:30},
+    {l:'CBC',v:'طبیعی',u:'',s:'norm',p:50},
+    {l:'LFT',v:'طبیعی',u:'',s:'norm',p:50},
+    {l:'KFT',v:'طبیعی',u:'',s:'norm',p:50},
+    {l:'مشاوره ژنتیک',v:'در حال انجام',u:'',s:'norm',p:60}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('رتینوبلاستوم',true,'لکوسکوریا در شیرخوار همراه با توده شبکیه‌ای کلسیفیه، این گزینه را در صدر قرار می‌دهد.'),
+    o('بیماری کوآتس',true,'این بیماری می‌تواند با لکوسکوریا تظاهر کند و باید در افتراقی لحاظ شود.'),
+    o('رتینوپاتی نوزاد نارس',true,'در شیرخوار با سابقه نارسی، این گزینه مطرح است و در افتراقی قرار می‌گیرد.'),
+    o('توکسوکاریازیس چشمی',true,'این عفونت انگلی می‌تواند ضایعه شبکیه‌ای و لکوسکوریا ایجاد کند و باید بررسی شود.'),
+    o('کوریورتینیت',true,'التهاب شبکیه و مشیمیه می‌تواند با لکوسکوریا تظاهر کند و در افتراقی مهم است.'),
+    o('آب مروارید مادرزادی',false,'آب مروارید در معاینه با سفیدی عدسی و بدون رفلکس قرمز دیده می‌شود، اما توده شبکیه‌ای کلسیفیه ندارد.'),
+    o('گلوکوم مادرزادی',false,'گلوکوم مادرزادی با بزرگی قرنیه، اشک‌ریزشی و فتوفوبی تظاهر می‌کند؛ این تصویر بالینی متفاوت است.'),
+    o('رتینوپاتی دیابتی',false,'این عارضه در کودکان با دیابت شناخته‌شده دیده می‌شود و در این شیرخوار مطرح نیست.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('رتینوبلاستوم',true,'لکوسکوریا در شیرخوار ۱۸ ماهه همراه با توده شبکیه‌ای کلسیفیه و بدون درگیری خارج‌چشمی، سازگارترین تصویر با این گزینه است.'),
+    o('بیماری کوآتس',false,'در بیماری کوآتس، ضایعه معمولاً بدون کلسیفیکاسیون و همراه با اتساع عروقی خاص است؛ این یافته‌ها در این شیرخوار دیده نمی‌شود.'),
+    o('رتینوپاتی نوزادان نارس',false,'سابقه نارسی و درمان با اکسیژن در این شیرخوار ذکر نشده و تصویر ضایعه با آن همخوانی ندارد.'),
+    o('توکسوکاریازیس چشمی',false,'ضایعه گرانولوماتوز کوریورتینیت معمولاً همراه با سابقه تماس و سرولوژی مثبت است و کلسیفیکاسیون داخل توده کمتر دیده می‌شود.'),
+    o('آب مروارید مادرزادی',false,'در آب مروارید توده شبکیه‌ای دیده نمی‌شود و سفیدی در عدسی است.'),
+    o('رتینوپاتی دیابتی',false,'در این شیرخوار دیابت شناخته‌شده‌ای وجود ندارد و این گزینه مطرح نیست.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('ارجاع فوری به مرکز تخصصی رتینوبلاستوم و چشم‌پزشکی کودکان',true,'مدیریت این وضعیت نیازمند تیم فوق‌تخصصی چشم‌پزشکی و انکولوژی کودکان است.'),
+    o('تعیین مرحله و گروه خطر بیماری',true,'تعیین دقیق مرحله و گروه خطر، پایه انتخاب درمان و پیش‌آگهی است.'),
+    o('انتخاب گزینه درمانی بر پایه مرحله: شیمی‌درمانی سیستمیک، درمان موضعی (کرایو/لیزر/براکی‌تراپی) یا انوکلئاسیون',true,'رویکرد درمانی باید بر اساس مرحله، اندازه تومور و وضعیت چشم مقابل انتخاب شود.'),
+    o('مشاوره ژنتیک و بررسی خانواده',true,'مشاوره ژنتیک برای تعیین ریسک سایر اعضا و برنامه‌ریزی پیگیری ضروری است.'),
+    o('پیگیری طول‌مدت بینایی و پایش ریسک تومور ثانویه',true,'پیگیری بلندمدت برای حفظ بینایی و شناسایی زودهنگام تومورهای ثانویه لازم است.'),
+    o('حمایت روانی خانواده',true,'حمایت روانی خانواده بخشی از مراقبت جامع در این وضعیت است.'),
+    o('بیوپسی از توده چشمی',false,'بیوپسی از توده داخل‌چشمی توصیه نمی‌شود و خطر انتشار تومور و از دست رفتن چشم را افزایش می‌دهد.'),
+    o('انوکلئاسیون فوری بدون ارزیابی و مشاوره',false,'تصمیم به انوکلئاسیون باید پس از ارزیابی کامل و بررسی گزینه‌های حفظ چشم گرفته شود.'),
+    o('رادیوتراپی به‌عنوان تنها گزینه اول',false,'رادیوتراپی به‌عنوان تنها گزینه در همه موارد توصیه نمی‌شود و با توجه به ریسک تومور ثانویه باید محدود باشد.'),
+    o('کورتیکواستروئید سیستمیک به‌عنوان درمان اولیه',false,'کورتیکواستروئید سیستمیک در این وضعیت جایگاهی ندارد و تشخیص و درمان را به تأخیر می‌اندازد.')
+  ]}
+},
+
+/* ---------- CASE 10 ---------- */
+{
+  id:10, emoji:'🫐', title:'کودک ۴ ساله با زردی و ادرار تیره پس از مصرف باقلا',
+  history:{
+    text:'پسر ۴ ساله که ۲ روز پس از مصرف باقلا، دچار زردی، رنگ‌پریدگی، ادرار تیره به رنگ چای و بی‌قراری شده است. تب خفیف و درد شکم دارد. در سن ۲ سالگی نیز پس از مصرف باقلا سابقه مشابه خفیف داشته است. خانواده اهل شمال ایران هستند.',
+    vitals:[{l:'ضربان قلب',v:'۱۳۶/دقیقه'},{l:'تنفس',v:'۳۲/دقیقه'},{l:'دما',v:'۳۸.۰°C'},{l:'فشار خون',v:'۹۵/۶۰ mmHg'},{l:'SpO₂',v:'۹۷٪'},{l:'وزن',v:'۱۶ کیلوگرم'}]
+  },
+  exam:{prompt:'کدام نکات معاینه بالینی را انجام می‌دهید؟',options:[
+    o('بررسی رنگ ملتحمه و یرقان صلبیه',true,'ارزیابی زردی و رنگ‌پریدگی، شدت همولیز و کم‌خونی را به‌طور بالینی تخمین می‌زند.'),
+    o('بررسی رنگ ادرار',true,'ادراری تیره به رنگ چای می‌تواند نشانه هموگلوبینوری باشد و باید ثبت شود.'),
+    o('لمس کبد و طحال',true,'بزرگی کبد و طحال در همولیز مزمن یا زمینهای شایع است و باید ارزیابی شود.'),
+    o('ارزیابی علائم حیاتی و همودینامیک',true,'در همولیز حاد، پایش همودینامیک برای تشخیص افت خون و شوک ضروری است.'),
+    o('بررسی رنگ‌پریدگی و علائم کم‌خونی',true,'تعیین شدت کم‌خونی از طریق معاینه بالینی برای تصمیم‌گیری درباره تزریق خون لازم است.'),
+    o('بررسی علائم نارسایی کلیه (ادم، کاهش ادرار)',true,'هموگلوبینوری می‌تواند به آسیب کلیوی منجر شود و باید علائم آن جست‌وجو شود.'),
+    o('اوتوسکوپی',false,'معاینه گوش ارتباطی با این شکایت ندارد.'),
+    o('معاینه رکتال',false,'در غیاب خونریزی گوارشی آشکار، معاینه رکتال ضرورتی ندارد.'),
+    o('ارزیابی تعادل و راه رفتن',false,'آزمون‌های تعادل در این شرح حال بی‌ارتباط است.'),
+    o('اندازه‌گیری فشار ورید ژوگولار',false,'این اندازه‌گیری در کودک بی‌قرار و بدون اندیکاسیون، ارزش بالینی ندارد.')
+  ]},
+  labs:{prompt:'کدام آزمایش‌ها را درخواست می‌کنید؟',options:[
+    o('CBC با شمارش افتراقی و شمارش رتیکولوسیت',true,'ارزیابی شدت کم‌خونی و پاسخ مغز استخوان، پایه‌ای‌ترین گام در همولیز است.'),
+    o('اسمیر خون محیطی (جست‌وجوی بادی‌های هینتس و بایت‌سل)',true,'این یافته‌ها می‌توانند به علت همولیز اکسیداتیو اشاره کنند و در تشخیص ارزشمندند.'),
+    o('بیلی‌روبین توتال و غیرمستقیم، LDH و هاپتوگلوبین',true,'این مجموعه وجود و شدت همولیز را تأیید می‌کند.'),
+    o('اندازه‌گیری فعالیت آنزیم G6PD',true,'این آزمایش برای ارزیابی نقص آنزیمی مطرح در این تصویر بالینی ضروری است.'),
+    o('تست کومبس مستقیم',true,'برای رد همولیز خودایمن، این تست باید انجام شود.'),
+    o('پانل متابولیک (کراتینین، BUN، الکترولیت‌ها و پتاسیم)',true,'ارزیابی عملکرد کلیه و اختلالات الکترولیتی در همولیز حاد اهمیت دارد.'),
+    o('آنالیز ادرار (بررسی هموگلوبینوری)',true,'تأیید وجود هموگلوبین در ادرار به تشخیص و شدت‌سنجی همولیز کمک می‌کند.'),
+    o('گروه خونی و کراس‌مچ',true,'در صورت نیاز به تزریق خون، آماده‌سازی و تعیین گروه خون ضروری است.'),
+    o('کشت خون',false,'در غیاب علائم سپسیس، کشت خون در این مرحله ضرورتی ندارد.'),
+    o('سطح آمونیاک خون',false,'آمونیاک در این ارزیابی جایگاهی ندارد.'),
+    o('الکتروفورز هموگلوبین در فاز حاد',false,'در فاز حاد همولیز، الکتروفورز هموگلوبین ممکن است به‌علت تغییرات جمعیت گلبولی گمراه‌کننده باشد و معمولاً پس از فروکش فاز حاد انجام می‌شود.'),
+    o('بیوپسی مغز استخوان',false,'در غیاب شواهد نارسایی مغز استخوان یا بدخیمی، بیوپسی مغز استخوان اندیکاسیون ندارد.')
+  ]},
+  results:{cards:[
+    {l:'هموگلوبین',v:'۶.۲',u:'g/dL',s:'low',p:42},
+    {l:'رتیکولوسیت',v:'۸',u:'٪',s:'high',p:82},
+    {l:'MCV',v:'۹۲',u:'fL',s:'norm',p:58},
+    {l:'پلاکت',v:'۲۸۰',u:'×۱۰³/µL',s:'norm',p:66},
+    {l:'WBC',v:'۱۲.۰',u:'×۱۰³/µL',s:'high',p:66},
+    {l:'بیلی‌روبین توتال',v:'۵.۸',u:'mg/dL',s:'high',p:88},
+    {l:'بیلی‌روبین غیرمستقیم',v:'۵.۲',u:'mg/dL',s:'high',p:86},
+    {l:'LDH',v:'۹۸۰',u:'U/L',s:'high',p:94},
+    {l:'هاپتوگلوبین',v:'کمتر از ۱۰',u:'mg/dL',s:'low',p:8},
+    {l:'کومبس مستقیم',v:'منفی',s:'norm',p:20},
+    {l:'فعالیت G6PD',v:'۱.۲',u:'U/g Hb',s:'low',p:12},
+    {l:'آنالیز ادرار',v:'ادرار تیره، هموگلوبینوری، بدون گلبول قرمز',s:'high',p:100,wide:true},
+    {l:'اسمیر خون محیطی',v:'بایت‌سل‌ها و بادی‌های هینتس',s:'high',p:100,wide:true}
+  ]},
+  diff:{prompt:'کدام گزینه‌ها را در افتراقی‌های خود قرار می‌دهید؟',options:[
+    o('کمبود G6PD',true,'همولیز حاد پس از مصرف باقلا با ادرار تیره، کاهش فعالیت آنزیم و بایت‌سل در اسمیر، این گزینه را در صدر قرار می‌دهد.'),
+    o('اسفروسیتوز ارثی',true,'این بیماری نیز با همولیز مزمن و طحال بزرگ تظاهر می‌کند و باید در افتراقی باشد.'),
+    o('کم‌خونی همولیتیک خودایمن',true,'همولیز حاد با رتیکولوسیت بالا و LDH بالا می‌تواند با این گزینه هم‌پوشانی داشته باشد و تا کومبس منفی، قابل رد نیست.'),
+    o('هموگلوبینوپاتی (بیماری داسی‌شکل، تالاسمی)',true,'این بیماری‌ها نیز همولیز مزمن ایجاد می‌کنند و باید در افتراقی لحاظ شوند.'),
+    o('میکروآنژیوپاتی همولیتیک (HUS/TTP)',true,'همولیز با LDH بالا و افت هموگلوبین می‌تواند با این گزینه‌ها هم‌پوشانی داشته باشد و باید مدنظر باشد.'),
+    o('کم‌خونی فقر آهن',false,'رتیکولوسیت ۸٪، MCV طبیعی و هموگلوبینوری، این گزینه را رد می‌کند.'),
+    o('لوسمی حاد',false,'نبود بلاست در اسمیر و شمارش افتراقی طبیعی، این گزینه را نامحتمل می‌کند.'),
+    o('کم‌خونی آپلاستیک',false,'رتیکولوسیت بالا و مغز استخوان فعال با این گزینه ناسازگار است.')
+  ]},
+  dx:{prompt:'تشخیص نهایی شما کدام است؟',options:[
+    o('کمبود گلوکز-۶-فسفات دهیدروژناز (G6PD)',true,'همولیز حاد پس از مصرف باقلا، هموگلوبینوری، کومبس منفی، بایت‌سل و بادی‌های هینتس در اسمیر و فعالیت پایین آنزیم، سازگارترین تصویر با این گزینه است.'),
+    o('اسفروسیتوز ارثی',false,'در اسفروسیتوز ارثی اسمیر اسفروسیت فراوان دارد و همولیز مزمن با طحال بزرگ شاخص است؛ اینجا بایت‌سل و بادی هینتس دیده می‌شود.'),
+    o('کم‌خونی همولیتیک خودایمن',false,'تست کومبس مستقیم منفی است و این گزینه را رد می‌کند.'),
+    o('بیماری داسی‌شکل',false,'در اسمیر سلول داسی‌شکل دیده نمی‌شود و فعالیت آنزیم پایین است.'),
+    o('سندرم همولیتیک اورمیک',false,'عملکرد کلیه طبیعی است و شمارش پلاکت طبیعی است؛ این سندرم مطرح نیست.'),
+    o('تالاسمی ماژور',false,'کم‌خونی میکروسیتیک مزمن و وابسته به تزریق در این کودک وجود ندارد و MCV طبیعی است.')
+  ]},
+  tx:{prompt:'کدام اقدامات درمانی اولیه را انتخاب می‌کنید؟',options:[
+    o('قطع عامل محرک (باقلا و داروهای اکسیدان)',true,'قطع مواجهه با عامل اکسیدان، اولین و مهم‌ترین گام در کنترل همولیز است.'),
+    o('هیدراسیون کافی',true,'افزایش دفع ادراری به پیشگیری از آسیب کلیوی ناشی از هموگلوبینوری کمک می‌کند.'),
+    o('پایش هموگلوبین، رتیکولوسیت و عملکرد کلیه',true,'پایش منظم برای ارزیابی روند همولیز و شناسایی زودهنگام عوارض کلیوی ضروری است.'),
+    o('تزریق خون در صورت کم‌خونی علامت‌دار یا افت شدید هموگلوبین',true,'تزریق خون در کم‌خونی شدید یا علامت‌دار، درمان حمایتی اصلی است.'),
+    o('پرهیز از داروهای اکسیدان (سولفونامیدها، نیتروفورانتوئین، پریماکین و دوز بالای آسپرین)',true,'این داروها می‌توانند همولیز را تشدید یا مجدداً ایجاد کنند و باید از آن‌ها اجتناب شود.'),
+    o('آموزش خانواده و غربالگری اعضای خانواده',true,'آموزش خانواده و شناسایی افراد در معرض خطر برای پیشگیری از حملات بعدی ضروری است.'),
+    o('تجویز اسید فولیک در همولیز مزمن',true,'در همولیز مزمن، مصرف فولات افزایش می‌یابد و مکمل آن از کمبود جلوگیری می‌کند.'),
+    o('تجویز آهن خوراکی',false,'در همولیز، آهن آزادشده ممکن است بار آهن را افزایش دهد و تجویز آهن می‌تواند مضر باشد.'),
+    o('اسپلنکتومی',false,'اسپلنکتومی در این اختلال آنزیمی اندیکاسیونی ندارد و خطر عفونت را بالا می‌برد.'),
+    o('کورتیکواستروئید سیستمیک',false,'در همولیز ناشی از نقص آنزیمی، کورتیکواستروئید بی‌اثر است و تنها در همولیز خودایمن کاربرد دارد.'),
+    o('شروع شیمی‌درمانی',false,'در غیاب بدخیمی، شیمی‌درمانی کاملاً بی‌مورد است.')
+  ]}
+}
+];
+
+/* =========================================================
+   2) STATE
+   ========================================================= */
+const STEP_TITLES = ['شرح حال','معاینه بالینی','درخواست آزمایش‌ها','نتایج آزمایش‌ها','تفسیر و افتراقی‌ها','تشخیص نهایی','درمان اولیه'];
+const MAXP = {exam:15, labs:15, diff:20, dx:25, tx:25};
+
+const state = {
+  page:'login',
+  student:{name:'', level:''},
+  scores:{},          // {caseId:{total, parts, date}}
+  caseId:null,
+  step:0,
+  sel:{exam:new Set(), labs:new Set(), diff:new Set(), dx:null, tx:new Set()},
+  cur:{exam:null, labs:null, diff:null, dx:null, tx:null},
+  voiceOn:false,
+  speakText:''
+};
+
+const app = document.getElementById('app');
+const fab = document.getElementById('fab');
+const toastEl = document.getElementById('toast');
+
+/* =========================================================
+   3) HELPERS
+   ========================================================= */
+const faDigits = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+function persianDate(d=new Date()){
+  try{
+    return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{
+      year:'numeric', month:'long', day:'numeric', weekday:'long'
+    }).format(d);
+  }catch(e){
+    try{ return new Intl.DateTimeFormat('fa-IR').format(d); }
+    catch(_){ return d.toLocaleDateString(); }
+  }
+}
+function shortDate(d=new Date()){
+  try{
+    return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+  }catch(e){ return d.toLocaleDateString(); }
+}
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastEl._t);
+  toastEl._t = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+}
+
+function saveState(){
+  try{
+    localStorage.setItem('round_state', JSON.stringify({
+      student:state.student, scores:state.scores
+    }));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem('round_state');
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.student) state.student = d.student;
+    if(d.scores) state.scores = d.scores;
+  }catch(e){}
+}
+
+/* =========================================================
+   4) SPEECH
+   ========================================================= */
+function speak(text){
+  if(!state.voiceOn || !text) return;
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'fa-IR';
+  u.rate = 0.95;
+  u.pitch = 1.0;
+  // try to pick a Persian voice
+  const voices = window.speechSynthesis.getVoices();
+  const fa = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fa'));
+  if(fa) u.voice = fa;
+  window.speechSynthesis.speak(u);
+}
+function stopSpeak(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+fab.addEventListener('click', ()=>{
+  state.voiceOn = !state.voiceOn;
+  fab.classList.toggle('off', !state.voiceOn);
+  fab.classList.toggle('on', state.voiceOn);
+  fab.textContent = state.voiceOn ? '🔊' : '🔇';
+  if(state.voiceOn){
+    toast('پخش صوتی روشن شد');
+    speak(state.speakText);
+  }else{
+    stopSpeak();
+    toast('پخش صوتی خاموش شد');
+  }
+});
+
+/* =========================================================
+   5) SCORING
+   ========================================================= */
+function scoreMulti(opts, selSet, maxPts){
+  const totalCorrect = opts.filter(o=>o.c).length;
+  let correctSel = 0, wrongSel = 0;
+  selSet.forEach(i=>{ if(opts[i].c) correctSel++; else wrongSel++; });
+  let raw = correctSel - 0.5*wrongSel;
+  let frac = Math.max(0, Math.min(1, raw/totalCorrect));
+  return Math.round(frac*maxPts*10)/10;
+}
+function scoreSingle(opts, idx, maxPts){
+  if(idx===null || idx===undefined) return 0;
+  return opts[idx].c ? maxPts : 0;
+}
+
+/* =========================================================
+   6) RENDER — LOGIN
+   ========================================================= */
+function renderLogin(){
+  state.speakText = 'دکتر محمد نادری هماتولوژیست و اونکولوژیست کودکان. نام دانشجو و مقطع خود را وارد کنید.';
+  app.innerHTML = `
+    <div class="hdr fade">
+      <h1>دکتر محمد نادری</h1>
+      <p>هماتولوژیست و اونکولوژیست کودکان</p>
+      <span class="badge">🩺 شبیه‌ساز آموزشی — بر مبنای نلسون</span>
+    </div>
+
+    <div class="card fade" style="animation-delay:.08s">
+      <div class="card-title"><span class="dot"></span>مشخصات دانشجو</div>
+
+      <label class="lbl" for="nameInput">نام و نام خانوادگی</label>
+      <input type="text" id="nameInput" placeholder="مثلاً: سارا محمدی" value="${(state.student.name||'').replace(/"/g,'&quot;')}" autocomplete="off">
+
+      <label class="lbl" style="margin-top:16px">مقطع تحصیلی</label>
+      <div class="chips" id="levelChips">
+        ${['کارآموزی','کارورزی'].map(l=>`
+          <button class="chip ${state.student.level===l?'on':''}" data-act="level" data-lv="${l}">${l}</button>
+        `).join('')}
+      </div>
+
+      <div class="row">
+        <button class="btn" data-act="start">ورود به راند 🚀</button>
+      </div>
+    </div>
+
+    <div class="card fade" style="animation-delay:.16s">
+      <div class="card-title"><span class="dot"></span>درباره این راند</div>
+      <p style="font-size:13px;line-height:2;color:#475569;margin:0">
+        ۱۰ کیس بالینی مرحله‌به‌مرحله از شرح حال تا تشخیص و درمان.
+        در هر مرحله پاسخ‌های شما با بازخورد فوری همراه می‌شود،
+        و در پایان نمره هر کیس و کارنامه کلی با تاریخ هجری شمسی نمایش داده خواهد شد.
+      </p>
+    </div>
+
+    <p class="tiny">نسخه آموزشی — بدون اشاره به تشخیص نهایی در بازخوردها</p>
+  `;
+
+  const nameInput = document.getElementById('nameInput');
+  if(nameInput){
+    nameInput.addEventListener('input', e=>{ state.student.name = e.target.value; });
+  }
+}
+
+/* =========================================================
+   7) RENDER — CASE LIST
+   ========================================================= */
+function renderCases(){
+  state.speakText = 'لیست کیس‌ها. یکی از کیس‌ها را برای شروع انتخاب کنید.';
+  const completed = Object.keys(state.scores).length;
+  const totalDone = Object.values(state.scores).reduce((a,b)=>a+b.total,0);
+  const avg = completed ? Math.round(totalDone/completed) : 0;
+
+  app.innerHTML = `
+    <div class="hdr fade">
+      <h1>لیست کیس‌ها</h1>
+      <p>${state.student.name || 'دانشجو'} — ${state.student.level || '—'}</p>
+      <span class="badge">${faDigits(completed)} کیس تکمیل‌شده از ${faDigits(CASES.length)}</span>
+    </div>
+
+    <div class="card fade" style="animation-delay:.06s">
+      <div class="card-title"><span class="dot"></span>یک کیس را انتخاب کنید</div>
+      <div id="caseList">
+        ${CASES.map((c,i)=>{
+          const sc = state.scores[c.id];
+          return `
+            <button class="casecard" data-act="open" data-id="${c.id}" style="animation-delay:${0.04*i}s">
+              <span class="emoji">${c.emoji}</span>
+              <span class="ci">
+                <span class="cnum">کیس ${faDigits(i+1)}</span>
+                <span class="cttl">${c.title}</span>
+              </span>
+              <span class="csc ${sc?'done':''}">${sc ? faDigits(Math.round(sc.total)) : '—'}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn ghost" data-act="report">📋 کارنامه من</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" data-act="logout">↩ خروج</button>
+    </div>
+
+    ${completed ? `<p class="tiny">میانگین نمره فعلی شما: ${faDigits(avg)} از ۱۰۰</p>` : `<p class="tiny">هنوز کیسی را تکمیل نکرده‌اید.</p>`}
+  `;
+}
+
+/* =========================================================
+   8) RENDER — CASE FLOW
+   ========================================================= */
+function startCase(id){
+  state.caseId = id;
+  state.step = 0;
+  state.sel = {exam:new Set(), labs:new Set(), diff:new Set(), dx:null, tx:new Set()};
+  state.cur = {exam:null, labs:null, diff:null, dx:null, tx:null};
+  state.page = 'case';
+  render();
+  window.scrollTo(0,0);
+}
+
+function getCase(){ return CASES.find(c=>c.id===state.caseId); }
+
+function renderCase(){
+  const c = getCase();
+  if(!c) return;
+
+  if(state.step>6){ renderCaseSummary(); return; }
+
+  const step = state.step;
+  const progress = Math.round(((step)/7)*100);
+
+  let body = '';
+
+  if(step===0){
+    state.speakText = 'شرح حال کودک. ' + c.history.text;
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۱ از ۷</span>
+        <h2>شرح حال کودک</h2>
+        <p>شرح حال ارائه‌شده را مطالعه کنید و سپس به مرحله معاینه بالینی بروید.</p>
+      </div>
+      <div class="card">
+        <div class="hist-txt">${c.history.text}</div>
+        <div class="vitals">
+          ${c.history.vitals.map(v=>`<div class="vital"><b>${v.l}:</b>${v.v}</div>`).join('')}
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" data-act="next">ادامه به معاینه بالینی ←</button>
+      </div>
+    `;
+  }
+
+  else if(step===1){
+    state.speakText = c.exam.prompt;
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۲ از ۷</span>
+        <h2>معاینه بالینی</h2>
+        <p>${c.exam.prompt}</p>
+      </div>
+      ${renderOptions(c.exam.options, state.sel.exam, 'exam', false)}
+      <div class="row">
+        <button class="btn ghost sm" data-act="back">→ بازگشت به شرح حال</button>
+        <button class="btn" data-act="next">ثبت و ادامه ←</button>
+      </div>
+    `;
+  }
+
+  else if(step===2){
+    state.speakText = c.labs.prompt;
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۳ از ۷</span>
+        <h2>درخواست آزمایش‌ها</h2>
+        <p>${c.labs.prompt}</p>
+      </div>
+      ${renderOptions(c.labs.options, state.sel.labs, 'labs', false)}
+      <div class="row">
+        <button class="btn ghost sm" data-act="back">→ بازگشت</button>
+        <button class="btn" data-act="next">ثبت و مشاهده نتایج ←</button>
+      </div>
+    `;
+  }
+
+  else if(step===3){
+    state.speakText = 'نتایج آزمایش‌ها. ' + c.results.cards.map(x=>x.l).join('، ');
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۴ از ۷</span>
+        <h2>نتایج آزمایش‌ها</h2>
+        <p>نتایج به‌صورت کارت‌های گرافیکی نمایش داده شده است. مقادیر و وضعیت هر یافته را بررسی کنید.</p>
+      </div>
+      <div class="card">
+        <div class="resgrid">
+          ${c.results.cards.map((r,i)=>`
+            <div class="rescard ${r.wide?'wide':''} ${r.s}" style="animation-delay:${0.04*i}s">
+              <div class="rl">${r.l}</div>
+              <div class="rv">${r.v}${r.u?`<span class="ru">${r.u}</span>`:''}</div>
+              ${r.wide?'':`<div class="rbar"><i style="width:${r.p||50}%"></i></div>`}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost sm" data-act="back">→ بازگشت</button>
+        <button class="btn" data-act="next">ادامه به تفسیر ←</button>
+      </div>
+    `;
+  }
+
+  else if(step===4){
+    state.speakText = c.diff.prompt;
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۵ از ۷</span>
+        <h2>تفسیر و افتراقی‌ها</h2>
+        <p>${c.diff.prompt}</p>
+      </div>
+      ${renderOptions(c.diff.options, state.sel.diff, 'diff', false)}
+      <div class="row">
+        <button class="btn ghost sm" data-act="back">→ بازگشت</button>
+        <button class="btn" data-act="next">ثبت و ادامه ←</button>
+      </div>
+    `;
+  }
+
+  else if(step===5){
+    state.speakText = c.dx.prompt;
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۶ از ۷</span>
+        <h2>تشخیص نهایی</h2>
+        <p>${c.dx.prompt}</p>
+      </div>
+      ${renderOptions(c.dx.options, state.sel.dx, 'dx', true)}
+      <div class="row">
+        <button class="btn ghost sm" data-act="back">→ بازگشت</button>
+        <button class="btn" data-act="next" ${state.sel.dx===null?'disabled style="opacity:.5"':''}>ثبت و ادامه ←</button>
+      </div>
+    `;
+  }
+
+  else if(step===6){
+    state.speakText = c.tx.prompt;
+    body = `
+      <div class="stephead">
+        <span class="stepbadge">گام ۷ از ۷</span>
+        <h2>درمان اولیه</h2>
+        <p>${c.tx.prompt}</p>
+      </div>
+      ${renderOptions(c.tx.options, state.sel.tx, 'tx', false)}
+      <div class="row">
+        <button class="btn ghost sm" data-act="back">→ بازگشت</button>
+        <button class="btn" data-act="finish">پایان کیس و مشاهده نمره ✓</button>
+      </div>
+    `;
+  }
+
+  app.innerHTML = `
+    <div class="hdr fade" style="padding:16px 18px">
+      <h1 style="font-size:17px">${c.emoji} کیس ${faDigits(CASES.findIndex(x=>x.id===c.id)+1)}</h1>
+      <p>${c.title}</p>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px" class="fade">
+      <button class="btn ghost sm" style="width:auto;flex:none" data-act="tocases">← لیست</button>
+      <div style="flex:1;font-size:12px;font-weight:700;color:#64748b">
+        ${STEP_TITLES[step]} — گام ${faDigits(step+1)} از ۷
+      </div>
+    </div>
+    <div class="prog"><i style="width:${progress}%"></i></div>
+
+    <div class="fade">${body}</div>
+  `;
+}
+
+function renderOptions(options, sel, stepKey, single){
+  return options.map((o,i)=>{
+    let selected = false, locked = false;
+    if(single){
+      selected = (sel === i);
+      locked = (sel !== null);
+    }else{
+      selected = sel.has(i);
+      locked = selected;
+    }
+    const cls = ['opt'];
+    if(selected) cls.push('sel', o.c?'ok':'no');
+    if(locked) cls.push('locked');
+
+    return `
+      <div class="${cls.join(' ')}" data-act="${locked?'':'pick'}" data-step="${stepKey}" data-idx="${i}"
+           style="animation-delay:${0.03*i}s">
+        <div class="optrow">
+          <span class="mark ${single?'round':''}">${selected?(o.c?'✓':'✕'):''}</span>
+          <span class="otxt">${o.t}</span>
+        </div>
+        ${selected ? `
+          <div class="fb ${o.c?'ok':'no'}">
+            <span class="tag">${o.c?'✔ انتخاب درست':'✘ انتخاب نادرست'}</span>
+            ${o.f}
+          </div>
+        `:''}
+      </div>
+    `;
+  }).join('');
+}
+
+/* =========================================================
+   9) CASE SUMMARY
+   ========================================================= */
+function computeAndSave(){
+  const c = getCase();
+  const parts = {
+    exam: scoreMulti(c.exam.options, state.sel.exam, MAXP.exam),
+    labs: scoreMulti(c.labs.options, state.sel.labs, MAXP.labs),
+    diff: scoreMulti(c.diff.options, state.sel.diff, MAXP.diff),
+    dx:   scoreSingle(c.dx.options, state.sel.dx, MAXP.dx),
+    tx:   scoreMulti(c.tx.options, state.sel.tx, MAXP.tx)
+  };
+  const total = parts.exam + parts.labs + parts.diff + parts.dx + parts.tx;
+  state.scores[c.id] = {
+    total: Math.round(total*10)/10,
+    parts,
+    date: new Date().toISOString()
+  };
+  saveState();
+  return state.scores[c.id];
+}
+
+function renderCaseSummary(){
+  const c = getCase();
+  const s = state.scores[c.id] || computeAndSave();
+  const pct = Math.round(s.total);
+  const r = 62, circ = 2*Math.PI*r;
+  const offset = circ * (1 - Math.min(1, s.total/100));
+
+  state.speakText = `نمره این کیس ${faDigits(pct)} از ۱۰۰ است.`;
+
+  app.innerHTML = `
+    <div class="hdr fade" style="padding:16px 18px">
+      <h1 style="font-size:17px">${c.emoji} کیس ${faDigits(CASES.findIndex(x=>x.id===c.id)+1)}</h1>
+      <p>${c.title}</p>
+    </div>
+
+    <div class="card fade" style="text-align:center">
+      <div class="card-title" style="justify-content:center"><span class="dot"></span>نتیجه کیس</div>
+
+      <div class="ring">
+        <svg width="150" height="150">
+          <defs>
+            <linearGradient id="gr" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="50%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+          <circle class="bgc" cx="75" cy="75" r="${r}" fill="none" stroke-width="12"/>
+          <circle class="fgc" cx="75" cy="75" r="${r}" fill="none" stroke-width="12"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="ringFg"/>
+        </svg>
+        <div class="val">
+          <b>${faDigits(pct)}</b>
+          <span>از ۱۰۰</span>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        ${Object.entries(MAXP).map(([k,max])=>{
+          const v = s.parts[k];
+          const w = Math.round((v/max)*100);
+          const labels = {exam:'معاینه بالینی', labs:'آزمایش‌ها', diff:'افتراقی‌ها', dx:'تشخیص نهایی', tx:'درمان اولیه'};
+          return `
+            <div class="brow">
+              <span class="bl">${labels[k]}</span>
+              <span class="bprog"><i style="width:${w}%"></i></span>
+              <span class="bv">${faDigits(Math.round(v))}/${faDigits(max)}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn ghost sm" data-act="tocases">← لیست کیس‌ها</button>
+      <button class="btn" data-act="report">📋 کارنامه</button>
+    </div>
+
+    <p class="tiny">تاریخ: ${persianDate()}</p>
+  `;
+
+  setTimeout(()=>{
+    const el = document.getElementById('ringFg');
+    if(el) el.style.strokeDashoffset = offset;
+  }, 120);
+}
+
+/* =========================================================
+   10) RENDER — REPORT CARD
+   ========================================================= */
+function renderReport(){
+  const done = Object.keys(state.scores).length;
+  const total = Object.values(state.scores).reduce((a,b)=>a+b.total,0);
+  const avg = done ? Math.round((total/done)*10)/10 : 0;
+  const pct = Math.round(avg);
+  const r = 62, circ = 2*Math.PI*r;
+  const offset = circ * (1 - Math.min(1, avg/100));
+
+  state.speakText = `کارنامه شما. میانگین نمره ${faDigits(pct)} از ۱۰۰.`;
+
+  app.innerHTML = `
+    <div class="hdr fade">
+      <h1>کارنامه راند</h1>
+      <p>${state.student.name || 'دانشجو'} — ${state.student.level || '—'}</p>
+      <span class="badge">${faDigits(done)} از ${faDigits(CASES.length)} کیس</span>
+    </div>
+
+    <div class="datebar fade">🗓 ${persianDate()}</div>
+
+    <div class="card fade" style="text-align:center;animation-delay:.06s">
+      <div class="ring">
+        <svg width="150" height="150">
+          <defs>
+            <linearGradient id="gr2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="50%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <circle cx="75" cy="75" r="${r}" fill="none" stroke="rgba(15,23,42,.08)" stroke-width="12"/>
+          <circle cx="75" cy="75" r="${r}" fill="none" stroke="url(#gr2)" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="ring2"/>
+        </svg>
+        <div class="val">
+          <b>${faDigits(pct)}</b>
+          <span>میانگین کلی</span>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#64748b;margin:0">
+        ${done===0 ? 'هنوز هیچ کیسی را تکمیل نکرده‌اید.' :
+          done===CASES.length ? '🎉 همه کیس‌ها را تکمیل کرده‌اید!' :
+          `${faDigits(CASES.length-done)} کیس باقی‌مانده است.`}
+      </p>
+    </div>
+
+    <div class="card fade" style="animation-delay:.12s">
+      <div class="card-title"><span class="dot"></span>جزئیات کیس‌ها</div>
+      ${CASES.map((c,i)=>{
+        const s = state.scores[c.id];
+        return `
+          <div class="reprow">
+            <span class="rn">${faDigits(i+1)}</span>
+            <span class="rt">${c.title}</span>
+            <span class="rs ${s?'':'na'}">${s ? faDigits(Math.round(s.total))+'/۱۰۰' : 'شرکت نکرده'}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="row">
+      <button class="btn ghost sm" data-act="tocases">← لیست کیس‌ها</button>
+      <button class="btn" data-act="reset">🔄 شروع مجدد</button>
+    </div>
+  `;
+
+  setTimeout(()=>{
+    const el = document.getElementById('ring2');
+    if(el) el.style.strokeDashoffset = offset;
+  }, 120);
+}
+
+/* =========================================================
+   11) MASTER RENDER
+   ========================================================= */
+function render(){
+  stopSpeak();
+  if(state.page==='login') renderLogin();
+  else if(state.page==='cases') renderCases();
+  else if(state.page==='case') renderCase();
+  else if(state.page==='report') renderReport();
+
+  if(state.voiceOn) setTimeout(()=>speak(state.speakText), 250);
+}
+
+/* =========================================================
+   12) EVENT DELEGATION
+   ========================================================= */
+app.addEventListener('click', (e)=>{
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act;
+
+  /* --- LOGIN --- */
+  if(act==='level'){
+    state.student.level = el.dataset.lv;
+    renderLogin();
+    return;
+  }
+  if(act==='start'){
+    if(!state.student.name || !state.student.name.trim()){
+      toast('لطفاً نام دانشجو را وارد کنید'); return;
+    }
+    if(!state.student.level){
+      toast('لطفاً مقطع تحصیلی را انتخاب کنید'); return;
+    }
+    saveState();
+    state.page='cases';
+    render();
+    return;
+  }
+  if(act==='logout'){
+    state.page='login';
+    render();
+    return;
+  }
+
+  /* --- CASE LIST --- */
+  if(act==='open'){
+    startCase(parseInt(el.dataset.id,10));
+    return;
+  }
+  if(act==='tocases'){
+    state.page='cases';
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+  if(act==='report'){
+    state.page='report';
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+  if(act==='reset'){
+    if(confirm('آیا مطمئنید که می‌خواهید همه نمرات پاک شود؟')){
+      state.scores = {};
+      saveState();
+      state.page='cases';
+      render();
+    }
+    return;
+  }
+
+  /* --- OPTION PICK --- */
+  if(act==='pick'){
+    const stepKey = el.dataset.step;
+    const idx = parseInt(el.dataset.idx,10);
+    const c = getCase();
+    const opts = c[stepKey].options;
+
+    if(stepKey==='dx'){
+      if(state.sel.dx !== null) return; // locked
+      state.sel.dx = idx;
+      state.cur.dx = scoreSingle(opts, idx, MAXP.dx);
+    }else{
+      if(state.sel[stepKey].has(idx)) return; // locked
+      state.sel[stepKey].add(idx);
+    }
+
+    // re-render just the options area for speed: full re-render is fine
+    const scrollY = window.scrollY;
+    renderCase();
+    window.scrollTo(0, scrollY);
+    return;
+  }
+
+  /* --- NAV --- */
+  if(act==='next'){
+    if(state.step===1) state.cur.exam = scoreMulti(getCase().exam.options, state.sel.exam, MAXP.exam);
+    if(state.step===2) state.cur.labs = scoreMulti(getCase().labs.options, state.sel.labs, MAXP.labs);
+    if(state.step===4) state.cur.diff = scoreMulti(getCase().diff.options, state.sel.diff, MAXP.diff);
+    if(state.step===5){
+      if(state.sel.dx===null){ toast('لطفاً یک گزینه انتخاب کنید'); return; }
+      state.cur.dx = scoreSingle(getCase().dx.options, state.sel.dx, MAXP.dx);
+    }
+    state.step++;
+    renderCase();
+    window.scrollTo(0,0);
+    return;
+  }
+  if(act==='back'){
+    if(state.step>0){
+      state.step--;
+      renderCase();
+      window.scrollTo(0,0);
+    }
+    return;
+  }
+  if(act==='finish'){
+    state.cur.tx = scoreMulti(getCase().tx.options, state.sel.tx, MAXP.tx);
+    computeAndSave();
+    state.step = 7;
+    renderCaseSummary();
+    window.scrollTo(0,0);
+    return;
+  }
+});
+
+/* =========================================================
+   13) BOOT
+   ========================================================= */
+loadState();
+if(state.student.name && state.student.level && Object.keys(state.scores).length){
+  // keep on login but pre-filled
+}
+render();
+
+// preload voices (some browsers need this)
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged = ()=>{};
+}
+</script>
+</body>
+</html>
